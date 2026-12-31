@@ -1,0 +1,27 @@
+beta=1 n=2 d=3: support, parity, rank reflection, Mehta and partition identities PASS
+beta=1 n=3 d=6: support, parity, rank reflection, Mehta and partition identities PASS
+beta=1 n=5 d=15: support, parity, rank reflection, Mehta and partition identities PASS
+beta=2 n=4 d=16: support, parity, rank reflection, Mehta and partition identities PASS
+beta=4 n=3 d=15: support, parity, rank reflection, Mehta and partition identities PASS
+beta=4 n=4 d=28: support, parity, rank reflection, Mehta and partition identities PASS
+Angle parametrization, derivatives, duality and rank curve at eight angles PASS
+Unrestricted central variance per dimension = 0.3105694691
+Small-rank variance divided by twice the rank fraction = 0.2062673845
+Euler gap at the end of the rank curve PASS
+First group of checks passed.
+beta=1: three exact flux identities and inverse moment checks PASS
+beta=1 N=3 b=0: log expansion minus finite log integral -8.100201e-03
+beta=1 N=3 b=4: log expansion minus finite log integral +1.061777e-03
+beta=1 N=2 b=32: log expansion minus finite log integral +2.598880e-05
+beta=1 N=1 b=120: log expansion minus finite log integral +9.834885e-07
+beta=2: three exact flux identities and inverse moment checks PASS
+beta=2 N=3 b=0: log expansion minus finite log integral -4.046031e-04
+beta=2 N=3 b=4: log expansion minus finite log integral -1.600388e-05
+beta=2 N=2 b=32: log expansion minus finite log integral +1.858567e-07
+beta=2 N=1 b=120: log expansion minus finite log integral +2.315772e-09
+beta=4: three exact flux identities and inverse moment checks PASS
+beta=4 N=3 b=0: log expansion minus finite log integral +4.419078e-03
+beta=4 N=3 b=4: log expansion minus finite log integral -1.607553e-03
+beta=4 N=2 b=32: log expansion minus finite log integral -1.803339e-04
+beta=4 N=1 b=120: log expansion minus finite log integral -7.758392e-06
+Flux, inverse moments, transform and quadrature checks passed.

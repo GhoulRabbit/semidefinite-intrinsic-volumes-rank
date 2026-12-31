@@ -1,0 +1,1812 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Intrinsic volumes of semidefinite cones and the spectrum of a random optimizer},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\CDF}{\mathcal N}
+\newcommand{\cB}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\dist}{dist}
+
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathcal N}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\pv}{p.v.}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Intrinsic volumes of semidefinite cones\\
+and the spectrum of a random optimizer\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Amelunxen's conjecture on Leigh's curve for the curvature measures of semidefinite cones and replace his second proposed curve by the exact limiting rank of a Gaussian semidefinite optimizer. We determine the exponential rate of every nonzero normalized Mehta integral in the formula of Amelunxen and Bürgisser over the reals, the complex numbers and the quaternions.
+We obtain an explicit limiting log moment generating function of the intrinsic volumes and a saddle point equivalent for each rank stratum throughout the proportional interior, including the transition at which the two spectral intervals meet. Away from this transition we remove the finite partition function even at the two Pataki boundaries. For a fixed number $m$ of constraints the attainment probability divided by the solid angle is asymptotic to an explicit constant times $n^{3m/2}$. Conditioning on attainment of a finite optimum, we identify the normalized spectrum and prove a central limit theorem for its smooth linear statistics.
+The proof couples the intrinsic-volume index to a log gas with two quadratic coefficients. Positive association of the ordered eigenvalues yields a boundary condition for the limiting covariance at the singular endpoint. A discrete concavity inequality for particle counts gives a joint local limit for the rank and dimension index.
+
+\section{The spectrum and rank of a random optimizer}\label{sec:intro}
+Let $\beta\in\{1,2,4\}$ and let $E_n$ be the space of $n\times n$ Hermitian matrices over the reals, the complex numbers or the quaternions, respectively. Equip $E_n$ with the real inner product $\ip XY=\operatorname{Re}\tr(XY)$ and its norm $|\cdot|$. Write
+\[
+ C_n=\{X\in E_n:X\succeq0\},\qquad
+ d_r=r+\frac{\beta r(r-1)}2,\qquad d=d_n.
+\]
+For independent standard Gaussian vectors $Z,A_1,\ldots,A_m$ in $E_n$ and an independent standard Gaussian $b\in\R^m$, consider the program
+\begin{equation}\label{eq:sdp}
+ \max\{\ip ZX:X\in C_n,\ \ip{A_i}X=b_i,\ 1\le i\le m\}.
+\end{equation}
+On the event $\mathcal O_m$ that a finite optimum is attained, the optimizer $X$ is almost surely unique. Our first question is how many of its eigenvalues are positive.
+
+Amelunxen and Bürgisser \cite[p.~2, Corollary~1.5 and Theorem~3.5]{AB} expressed these probabilities through integrals related to Mehta's integral and asked for their asymptotics. McCoy and Tropp \cite[Section~6.2]{MT} computed the limiting variance ratio for the real cone and pointed out the difficulty of analyzing those integrals. For instance, when $m/d\to 1/2$, the Pataki inequalities allow every limiting rank fraction from $1-1/\sqrt2$ to $1/\sqrt2$. Even an estimate of the total probability of attaining the optimum does not distinguish between these ranks. The rank is encoded by a localization of a single intrinsic volume. In 2018 Amelunxen \cite[lines 1289--1311]{Amel} proposed a limiting curve for the rank, and a second one for the reverse conditioning. Theorem~\ref{thm:leigh} proves his prediction for the reverse conditioning and rules out the proposed rank formula for every choice of its fitted constant. We recover this localization by keeping the signs of the eigenvalues during exponential tilting.
+
+For $0<\theta<\pi$ put
+\begin{equation}\label{eq:angle}
+ \begin{aligned}
+ t&=\cos\theta,\qquad u=\sin\theta,\qquad
+ A=u-t\theta,\qquad B=u+t(\pi-\theta),\\
+ s&=\frac12\log\frac AB,\qquad
+ R=2\sqrt{\frac A{u^3}},\qquad F(s)=\log\frac R2,\\
+ p(\theta)&=\frac{B}{\pi u^3}\big((1+2t^2)\theta-3ut\big).
+ \end{aligned}
+\end{equation}
+Both $s$ and $p$ are strictly increasing functions of $\theta$, with ranges $\R$ and $(0,1)$, respectively. We shall prove that $p(\theta)=F'(s)$.
+Define a probability measure $\mu_s$ as the law of
+\begin{equation}\label{eq:mu}
+ Y=R\sqrt{U}\,(\cos\Theta-t),
+ \qquad U\sim\mathrm{Unif}(0,1),\quad \Theta\sim\mathrm{Unif}(0,\pi),
+\end{equation}
+with independent variables. We use $y_+=\max(y,0)$ and $y_-=\max(-y,0)$.
+
+\begin{theorem}\label{thm:rank}
+Suppose $m/d\to p\in(0,1)$ and take $\theta$ with $p(\theta)=p$. In the conditional law given $\mathcal O_m$,
+\begin{equation}\label{eq:rank}
+ \frac{\rank X}n \longrightarrow\frac{\theta}{\pi},\qquad
+ \frac1n\sum_{i=1}^n\delta_{\sqrt n\,\lambda_i(X)/|X|}
+ \longrightarrow\LL\!\left(\frac{Y_+}{e^s\sqrt p}\right).
+\end{equation}
+Here $\LL$ denotes law. For every fixed neighborhood of these limits, using the weak topology for measures, the probability of its complement is at most $e^{-c d}$ for all large $n$, with $c>0$.
+Moreover
+\[
+ \lim_{n\to\infty}\frac1d\log\PP(\mathcal O_m)=-I(p),
+ \qquad I(p)=s p-F(s).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:rank} gives the exponential decay rate at a fixed constraint fraction. A second regime, where $m$ stays fixed while $n$ grows, has a different answer. Let $v_0$ denote the solid angle of $C_n$. Theorem~\ref{thm:fixedm} gives
+\[
+ \frac{\PP(\mathcal O_m)}{v_0}
+ \sim c_m n^{3m/2}
+\]
+with explicit constants. Every feasible limiting rank has positive conditional probability, and the list of positive normalized eigenvalues converges in total variation on the union of the rank strata. The proof computes inverse moments recursively and converts a boundary term at zero into the ratio between two neighboring rank integrals.
+\par Returning to proportional constraints, at $p=1/2$ the law of $Y$ is the semicircle law of radius two. The optimizer has asymptotically half its eigenvalues zero and the other half distributed according to a dilated positive half of the semicircle. At smaller $p$ the answer changes even after the new mass at zero is removed. For example the limiting rank fraction is asymptotic to $\sqrt{15p}/(2\pi)$ as $p\downarrow0$, by $p(\theta)\sim 4\theta^2/15$. This last comparison concerns the limiting curve.
+
+Write $v_j=v_j(C_n)$ for the conic intrinsic volumes and let $\Phi_{j,r}$ be the $j$th conic curvature measure of the rank $r$ stratum. Thus $\sum_r\Phi_{j,r}=v_j$. In the normalization of \cite[eqs.~(11), (12), (47)]{AB},
+\begin{equation}\label{eq:ab}
+ \PP(\mathcal O_m)=v_m,\qquad
+ \PP(\mathcal O_m,\ \rank X=r)=\Phi_{m,r}
+ =\binom nr\frac{J_\beta(n,r,m-d_r)}{F_n(\beta/2)}.
+\end{equation}
+Here $J_\beta$ and $F_n(\beta/2)$ are the Mehta integrals in \cite[eqs.~(40), (43)]{AB}. All citations to the numbering in that paper refer to the preprint.
+We use the log moment generating function
+\[
+ K_n(s)=\log\sum_{j=0}^d v_j e^{sj}.
+\]
+The following theorem gives a relative equivalent using the finite partition function. Section~\ref{sec:marks} gives an exact way to compute it without extracting individual coefficients.
+
+\begin{theorem}\label{thm:pressure}
+We have $K_n/d\to F$ in $C^2$ on compact subintervals of $\R$, with $F''>0$. In particular
+\[
+ F'(0)=\frac12,\qquad F''(0)=\frac8{\pi^2}-\frac12.
+\]
+Uniformly when $j/d$ stays in a compact subinterval of $(0,1)$, let $s_n$ solve $K_n'(s_n)=j$. Then
+\begin{equation}\label{eq:equiv}
+ v_j=(1+o(1))\,
+ \frac{\exp(K_n(s_n)-j s_n)}{\sqrt{2\pi d F''(s_n)}}.
+\end{equation}
+For every sequence $j/d\to p\in[0,1]$,
+\begin{equation}\label{eq:ldpv}
+ \lim_{n\to\infty}\frac1d\log v_j=-I(p),\qquad
+ I(p)=\sup_{s\in\R}(sp-F(s)),\qquad I(0)=I(1)=\tfrac12\log3 .
+\end{equation}
+\end{theorem}
+
+The numerator in \eqref{eq:equiv} includes lower-order free energy terms. Replacing $K_n$ by $dF$ in that numerator is justified on the logarithmic scale only.
+Section~\ref{sec:joint} gives the corresponding logarithmic limit for each nonzero $\Phi_{j,r}$, including sequences at the two Pataki bounds. Theorem~\ref{thm:fixed} gives the relative equivalent throughout the open Pataki region, including sequences for which the gap at the origin opens or closes. Theorem~\ref{thm:center} gives a joint local limit at the center of the transition, with respective scales $\sqrt d$ and $\sqrt{\log n}$ for the index and rank. Its proof uses log-concavity of interval counts for every positive inverse temperature and arbitrary integrable joint density of the form in Lemma~\ref{lem:count}. For positive limiting fractions of both signs, Theorem~\ref{thm:separated} removes the finite partition function whenever the limiting pair is off the rank curve of Theorem~\ref{thm:rank}. This includes both Pataki boundaries and arbitrary approaches to them. Theorem~\ref{thm:wall} gives the absolute normalization to relative error $o(1)$, uniformly in the size of a determinant power. In Section~\ref{sec:conditional} we identify the fluctuations of the empirical spectrum in \eqref{eq:rank}. They agree with the fluctuations of a two-piece quadratic ensemble after removing a single Gaussian regression term.
+
+For orientation, the master Steiner formula of McCoy and Tropp \cite{MT} and its local form due to Schneider \cite{Schneider} convert conic measures into Gaussian projection laws. The central limit theorem of Goldstein, Nourdin and Peccati \cite{GNP} and the central and local theorems of Kabluchko \cite{Kab} concern the original intrinsic-volume law. In the present problem a typical constraint fraction $p\ne1/2$ requires a tilt bounded away from zero. A local theorem at zero gives no estimate of relative size there. The extra randomness that remains in the intrinsic-volume index after the spectrum has been fixed supplies a Fourier bound for all these tilts, even in the presence of an additional spectral statistic.
+
+
+\section{The intrinsic-volume index conditional on the eigenvalues}\label{sec:marks}
+Throughout the paper $\gamma=\beta/2$ and $D=\gamma n^2$, so $d=D+(1-\gamma)n$. Define
+\begin{equation}\label{eq:pot}
+ V_s(x)=\tfrac12(e^{-2s}x_+^2+x_-^2),\qquad g_s(x)=e^{-2s}x_+^2=-\partial_s V_s(x).
+\end{equation}
+Consider the density on $\R^n$ proportional to
+\begin{equation}\label{eq:loggas}
+ e^{-\gamma n\sum_i V_s(x_i)}
+ \prod_{i<j}|x_j-x_i|^\beta .
+\end{equation}
+Denote its normalizing integral by $Z_n(s)$. Under $\PP_s$ first draw $x$ from this density. Let $r$ be the number of positive coordinates. For each pair $x_i>0>x_j$ draw $\beta$ independent Bernoulli variables with success probability
+\begin{equation}\label{eq:bern}
+ \frac{x_i}{x_i-x_j}.
+\end{equation}
+Given $x$, all these variables are independent. Add their sum to $d_r$ to obtain an integer $J$. Let $T_s x$ multiply the positive coordinates by $e^s$ and leave the others fixed.
+
+\begin{proposition}\label{prop:coupling}
+The construction satisfies
+\begin{equation}\label{eq:mark}
+ K_n(s)=\log\frac{Z_n(s)}{Z_n(0)},\qquad
+ \PP_s(J=j,\ r=l)=e^{sj-K_n(s)}\Phi_{j,l}.
+\end{equation}
+Conditionally on $J=m>0$ the normalized positive part $x_+/|x_+|$, up to ordering, has the law of the eigenvalues of $X/|X|$ in \eqref{eq:sdp} given $\mathcal O_m$. For every bounded measurable $H(x)$ invariant under $T_a$ for all real $a$ and every real $z$,
+\begin{equation}\label{eq:shift}
+ \E_s[e^{zJ}H(x)]
+ =e^{K_n(s+z)-K_n(s)}\E_{s+z}H(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a standard Gaussian $G$ in $E_n$, let $G_+$ be its projection onto $C_n$. It is obtained by taking the positive part of every eigenvalue. For a conic Borel set $M$ the localized master Steiner formula \cite[Theorem~3.4, (10)]{Schneider} gives
+\begin{equation}\label{eq:steiner}
+ \E\left[\mathbf1_{\{G_+\in M\}}
+   \exp\left(\frac{1-e^{-2s}}2|G_+|^2\right)\right]
+ =\sum_{j=0}^d e^{sj}\Phi_j(C_n,M).
+\end{equation}
+Indeed the radial integral in dimension $j$ contributes the indicated factor by a scalar change of variable. For $M=E_n$, the eigenvalue density of $G/\sqrt{\gamma n}$ gives the first identity in \eqref{eq:mark}. The same identity with $M$ invariant under conjugation localizes the integrals to the corresponding sets of positive parts.
+
+To see the individual coefficients, substitute $x=T_s y$ in \eqref{eq:loggas}. On each sign chamber the Jacobian and the differences between positive coordinates contribute $e^{s d_r}$. Every mixed pair contributes $(e^s y_i-y_j)^\beta$. The coefficient expansion of their product, divided by its value at $s$, is exactly the law of the Bernoulli sum in \eqref{eq:bern} after weighting by $e^{s(J-d_r)}$. More explicitly, replacing $s$ by $s+z$ in a mixed factor gives the ratio
+\[
+ \left(1+(e^z-1)\frac{x_i}{x_i-x_j}\right)^\beta.
+\]
+This proves \eqref{eq:shift}. Taking $H$ to indicate the rank or a conic spectral set, comparison with \eqref{eq:steiner} gives the second identity in \eqref{eq:mark} and its localized version. The optimizer assertion now follows from \cite[Theorem~1.3, (5)]{AB}.
+\end{proof}
+
+The mixed-factor expansion also appears in the integral formula \cite[eqs.~(36)--(37)]{AB}. Its conditional interpretation will be useful twice. It gives a source of variance of order $d$ under every bounded tilt, and it continues to smooth the lattice distribution after we multiply by a bounded function of the spectrum.
+
+\subsection{Evaluation of the finite partition function}
+Here is one finite procedure for computing $Z_n(s)$ and its derivatives in \eqref{eq:equiv}. With $\Delta(x)=\prod_{i<j}(x_j-x_i)$ and $w(x)=\exp(-\gamma n V_s(x))$, for even $\beta$ expand $\Delta^\beta$ as a polynomial and use the moments
+\[
+ \int_{\R}x^k w(x)\,dx
+ =\frac12\left(\frac{2}{\gamma n}\right)^{(k+1)/2}
+   \Gamma\!\left(\frac{k+1}{2}\right)\big((-1)^k+e^{(k+1)s}\big).
+\]
+For $\beta=1$ write $|\Delta|=\Delta\operatorname{sgn}\Delta$. The sign is the Pfaffian of the skew matrix with entries $\operatorname{sgn}(x_j-x_i)$, augmented in odd size by a last column of ones and the corresponding row. On an ordered chamber the Pfaffian is one by expansion along the first row. Both sides change by the sign of a permutation. Expansion thus reduces to the same moments and the integrals
+\[
+ \iint_{\R^2}x^i y^j\operatorname{sgn}(y-x)w(x)w(y)\,dx\,dy .
+\]
+In each quadrant rescale positive variables by $e^s$. This leaves the sign unchanged. Polar coordinates separate the Gaussian radial moment from integrals of $\cos^i\varphi\sin^j\varphi$ over arcs cut out by the axes and $y=x$. The only dependence on $s$ is through explicit powers of $e^s$. The elementary expansion suffices for an exact prescription, without any claim of numerical efficiency.
+
+\section{Logarithmic energy and the explicit equilibrium law}\label{sec:energy}
+For a probability measure $\mu$ on $\R$ set
+\[
+ \mathcal E_s(\mu)=\iint\log|x-y|\,d\mu(x)d\mu(y)-\int V_s\,d\mu .
+\]
+We interpret this as one integral with the potential split equally between the two variables. Its kernel is bounded above. Finite energy implies a finite second moment, finite absolute logarithmic energy and absence of atoms.
+Write $M_s$ for its supremum and $M_{s,\alpha}$ for the supremum subject to $\mu((0,\infty))=\alpha$, $0\le\alpha\le1$. Write $Z_{n,l}(s)$ for the part of $Z_n(s)$ with $l$ positive coordinates.
+
+\begin{lemma}\label{lem:laplace}
+Each supremum is attained at a unique measure. If $s_n\to s$ and $l/n\to\alpha$, then
+\[
+ D^{-1}\log Z_n(s_n)\to M_s,\qquad
+ D^{-1}\log Z_{n,l}(s_n)\to M_{s,\alpha}.
+\]
+In either ensemble the empirical measure concentrates exponentially at speed $D$ in every fixed weak neighborhood of the corresponding maximizer. In the unrestricted ensemble this holds jointly with the mass of each open half-line. These conclusions hold as well when negative and positive coordinates are recorded separately, with the absolute values on each side.
+\end{lemma}
+
+\begin{proof}
+Use two copies of $[0,\infty]$ to retain the sign at zero. The kernel
+\[
+ H_s(x,y)=\log|x-y|-\tfrac12(V_s(x)+V_s(y))
+\]
+tends to $-\infty$ on the diagonal, at the two copies of zero paired together and whenever either variable escapes to infinity. Thus $H_s\vee(-L)$ is continuous on this compact space, uniformly for $s$ in compact sets. The untruncated functional is upper semicontinuous. The sign-mass condition is closed and finite-energy measures have no mass at zero or infinity. Bounded interval densities supply finite trial values in all cases.
+
+Strict concavity on finite-energy measures follows from the strict negative definiteness of the logarithm on signed measures of mass zero. To recall the argument, for $z\ne0$ use
+\[
+ \log|z|=\frac12\int_0^\infty (e^{-v}-e^{-v z^2})\,\frac{dv}{v}.
+\]
+For $v\ge1$ the cross integrals of the Gaussian kernel are bounded by the mean of the two diagonal integrals by positive definiteness. Their integrals against $dv/v$ are finite by the finite logarithmic energies. At $v\le1$ use the second moments. Applied to the difference of two measures this gives nonpositivity, with strict inequality for a nonzero difference by the strictly positive Fourier transform of the Gaussian.
+
+In \eqref{eq:loggas} the logarithm of the integrand is
+\[
+ \gamma\sum_{i\ne j}H_{s_n}(x_i,x_j)-\gamma\sum_i V_{s_n}(x_i).
+\]
+The last term has exponential integral at most $C^n$. Truncation in the first term permits the addition of the diagonal at cost $\gamma n L$. Divide by $D$, pass to a weakly convergent subsequence of near maximizers of the truncated energy, and then let $L\to\infty$. Compactness and the decreasing continuous truncations give the supremum of the original functional as an upper bound. This argument works on any closed set of empirical measures, so uniqueness gives a strict gap away from the maximizer.
+
+For the lower bound use independent samples from the two normalized restrictions of a trial measure to the half-lines, with $l$ and $n-l$ draws. In the unrestricted case take $l/n$ tending to the positive mass of the trial measure. First assume bounded densities with compact supports away from zero. The product density is bounded by $C^n$, so Jensen's inequality applied to the integrand gives the energy of the trial measure in the limit. A side of zero limiting mass can use an arbitrary fixed bounded density supported away from zero.
+
+To approximate any finite-energy measure, restrict each side of positive mass to compact intervals away from zero and restore its mass. Absolute integrability gives convergence of the energies. Next add independent uniform noise of size $\eta$ much smaller than the distance to zero. For the difference $W$ of two independent uniforms on $[-1,1]$,
+\[
+ \E\log|z+\eta W|\ge\log|z|-C .
+\]
+For $|z|\ge4\eta$ this follows from the triangle inequality, and otherwise from boundedness of the density of $W$ after scaling. Pointwise convergence off the diagonal and Fatou's lemma finish the lower bound.
+\end{proof}
+
+
+\begin{proposition}\label{prop:equilibrium}
+The maximizer of $\mathcal E_s$ is $\mu_s$ in \eqref{eq:mu} and
+\[
+ M_s=F(s)-\tfrac34,\qquad
+ F'(s)=\int g_s\,d\mu_s=p(\theta),\qquad
+ \mu_s((0,\infty))=\theta/\pi .
+\]
+Its density $\rho_s$ is comparable on its support $[a,b]=[-R(1+t),R(1-t)]$ to $\sqrt{(x-a)(b-x)}$. On the interior it belongs locally to $H^1$.
+\end{proposition}
+
+\begin{proof}
+The angle parameter is unambiguous since $A'(\theta)=\theta u$ and $B'(\theta)=-(\pi-\theta)u$. The measure in \eqref{eq:mu} is a mixture, with mixing density $2z$ on $(0,1)$, of the arcsine laws on $[za,zb]$. The mass assertion follows at once.
+
+The logarithmic potential of an arcsine law is constant on its interval. On $[za,zb]$ this constant is $\log(zR/2)$, and off that interval the derivative is $\operatorname{sgn}(x)/\sqrt{(x-za)(x-zb)}$. These formulas follow by substituting a cosine in the integral, or by integrating its Cauchy transform $((w-za)(w-zb))^{-1/2}$, normalized at infinity. Write $U(x)=\int\log|x-y|\,d\mu_s(y)$. For $0<x<b$ only the layers with $z<x/b$ contribute to $U'$. Thus
+\[
+ U'(x)=2x\int_0^{1/b}\frac{v\,dv}{\sqrt{(1-av)(1-bv)}}
+ =\frac{2x B}{R^2 u^3}=\frac{e^{-2s}x}{2}.
+\]
+For the middle equality set $w=Rv$ and then $y=u^2 w-t$. The integral after the factor $R^{-2}$ is removed becomes
+$u^{-3}\int_{-t}^1(y+t)(1-y^2)^{-1/2}\,dy=B/u^3$.
+On $a<x<0$ reflection interchanges $A$ and $B$, giving $U'(x)=x/2$. The layer derivatives are integrable at their endpoints, so the calculation also follows by integrating the derivatives on any segment on one side of zero and using Tonelli's theorem. Outside $[a,b]$ the same positive integrals for $|U'|$ stop earlier. Since $U(0)=\log(R/2)-1/2$, we obtain
+\begin{equation}\label{eq:euler}
+ 2U(x)-V_s(x)\le 2\log(R/2)-1,
+ \qquad\text{with equality on }[a,b].
+\end{equation}
+Expanding the energy around $\mu_s$ and using strict negative definiteness proves optimality. Varying the common scale in this optimum gives $\int V_s\,d\mu_s=1/2$. Integration of \eqref{eq:euler} yields $M_s$.
+
+The explicit law is continuous in $s$ with locally bounded supports. Evaluating the difference of two maximal energies at their respective maximizers gives $M_s'=\int g_s\,d\mu_s$. Inserting \eqref{eq:mu} and integrating $(\cos\varphi-t)^2$ from $0$ to $\theta$ yields \eqref{eq:angle}.
+
+Finally on the positive half of the support the mixture gives
+\[
+ \rho_s(x)=\frac2{\pi\sqrt{-ab}}\int_{x/b}^1
+ \frac{z\,dz}{\sqrt{(z-x/b)(z-x/a)}} .
+\]
+Writing $l=x/b$, $k=-x/a$, the last integral equals
+\[
+ \sqrt{(1-l)(1+k)}+(l-k)\operatorname{arsinh}
+                  \sqrt{\frac{1-l}{l+k}}.
+\]
+Its derivative is $O(1+|\log x|)$ near zero. The negative side has the same limit at zero by reflection. The integral itself gives comparability to the square root of the distance at the outer endpoint and strict positivity in the interior. This proves both regularity assertions.
+\end{proof}
+
+Lemma~\ref{lem:laplace} and Proposition~\ref{prop:equilibrium} show that $K_n/d\to F$. By convexity the convergence also holds for first derivatives, locally uniformly, since $F$ is smooth. The relation $K_n(s)=ds+K_n(-s)$ follows by reflection and dilation. At the origin, expansion of \eqref{eq:angle} gives
+\[
+ s=-\tfrac\pi2 t+O(t^3),\qquad
+ F(s)=-\tfrac\pi4t+(1-\pi^2/16)t^2+O(t^3).
+\]
+
+The orthant comparison in the N122 research notes \cite{N122} asks whether the entire generating function of any self-dual cone dominates that of the orthant. Our formula gives a strict comparison of their limiting $d$th roots in the semidefinite family.
+
+\begin{corollary}\label{cor:strict}
+For all $s\ne0$ the limiting generating function strictly exceeds the orthant value,
+\[
+ e^{F(s)}>\frac{1+e^s}{2}.
+\]
+\end{corollary}
+\begin{proof}
+Regard $A$ as a function of $t$ and put $f(t)=(1-t^2)^{3/4}/\sqrt{A(t)}$. We have $f(t)=e^{-F(s)}$ and $f(-t)=e^{s-F(s)}$. The representation
+\[
+ A(t)=\int_t^1\frac{x-t}{\sqrt{1-x^2}}\,dx
+ =(1-t)^{3/2}\int_0^1
+ \frac{z\,dz}{\sqrt{1-z}\sqrt{1+t+(1-t)z}}
+\]
+expresses $f$ as the functional $g\mapsto(\int g^{-2}\,d\nu)^{-1/2}$ applied to
+\[
+ g_t(z)=(1+t)^{3/4}(1+t+(1-t)z)^{1/4},
+ \quad d\nu(z)=z(1-z)^{-1/2}\,dz .
+\]
+The functional is increasing and concave. Indeed its unit superlevel set is convex by convexity of the inverse square, and the functional is homogeneous. For $0<z<1$ the weighted geometric mean defining $g_t(z)$ is strictly concave in $t$ since the two affine factors are nonproportional. Therefore $f(t)+f(-t)<2f(0)=2$ for $t\ne0$.
+\end{proof}
+
+\section{Fluctuations in the two-piece quadratic ensemble}\label{sec:fluct}
+The variance term in Theorem~\ref{thm:pressure} requires two derivatives of a free energy limit. Pointwise convergence of convex functions gives one. To obtain the second, we compute covariances of linear statistics by an integration by parts identity.
+
+The test function needed for the second derivative is $g_s$. The second derivative of the potential itself jumps at zero for $s\ne0$. In approaches to the central limit theorem using the inverse of the linearized equilibrium operator, the regularity of this inverse becomes relevant. For such methods see \cite{BLS,LLW}. Here we use a dense range argument in the norm controlled by the Poincaré inequality. This avoids differentiating an inverse through the jump.
+
+Let $c=(a+b)/2$, and write $R=(b-a)/2$ as above. For a function $f$ define
+\begin{equation}\label{eq:cheb}
+ f_k=\frac2\pi\int_0^\pi f(c+R\cos\varphi)\cos(k\varphi)\,d\varphi,\qquad
+ \mathcal V_s(f,g)=\frac1{2\beta}\sum_{k\ge1} k f_k g_k.
+\end{equation}
+Let $\mathcal A$ consist of locally absolutely continuous functions with piecewise continuous derivative having finitely many breaks and $|f'(x)|\le C(1+|x|)$. A triangular sequence of tests is allowed if the bound is uniform and the derivatives converge locally uniformly away from a fixed finite set.
+
+\begin{theorem}\label{thm:gas}
+Let $s_n\to s$ in $\R$. Under \eqref{eq:loggas} at $s_n$ the centered sums
+\[
+ L_n(f)=\sum_i f(x_i)-\E_{s_n}\sum_i f(x_i),\qquad f\in\mathcal A,
+\]
+converge jointly for any finite list to centered Gaussian variables with covariance $\mathcal V_s$. The covariances converge as well. The assertions hold for the triangular tests just described, with the limiting functions on the right.
+\end{theorem}
+
+\begin{proof}
+Write $\bar\mu_n$ for the expected empirical measure and $\rho=\rho_s$, $\mu=\mu_s$. Throughout this proof expectations refer to $s_n$. By Lemma~\ref{lem:laplace}, $\bar\mu_n\to\mu$ weakly. Scaling \eqref{eq:loggas} gives
+\[
+ \int 2V_{s_n}\,d\bar\mu_n=\frac dD\longrightarrow1=\int 2V_s\,d\mu .
+\]
+The quadratic tails are thus uniformly integrable. On the ordered chamber the negative log density is strongly convex with lower Hessian bound $\gamma n\,c_0 I$, where $c_0=\inf_n\min(1,e^{-2s_n})>0$. The Poincaré inequality for a strongly log-concave measure gives
+\begin{equation}\label{eq:poin}
+ \E|L_n(f)|^2\le\frac1{\gamma c_0}\int |f'|^2\,d\bar\mu_n .
+\end{equation}
+One may apply the usual smooth Brascamp--Lieb inequality \cite{BL} by subtracting the quadratic lower bound from the negative log density, extending the residual convex function by $+\infty$ outside the chamber, and smoothing its Moreau envelopes by convolution. The affine lower bound of the residual gives integrable Gaussian domination in this approximation. Truncation and smooth approximation give the stated inequality for locally Lipschitz tests. The calculation on the chamber suffices for symmetric statistics. In particular \eqref{eq:poin} and the tail observation reduce triangular tests to fixed tests by approximation away from the finitely many breaks.
+
+\subsection*{Linearization at the expected empirical law}
+Fix a real $v\in C_c^\infty((a,b))$, extended by zero. Define
+\[
+ D_v(x,y)=\frac{v(x)-v(y)}{x-y},\qquad D_v(x,x)=v'(x),\quad
+ \mathcal T v(x)=V_s'(x)v(x)-2\int D_v(x,y)\,d\mu(y).
+\]
+Let $\mathcal T_n$ use $s_n,\bar\mu_n$ instead. The integration by parts score is
+\[
+ S_v=\gamma n\sum_i V_{s_n}'(x_i)v(x_i)
+       -\gamma\sum_{i,j}D_v(x_i,x_j)+(\gamma-1)\sum_i v'(x_i).
+\]
+For a smooth bounded test $H$ of the configuration with polynomially bounded derivatives,
+\begin{equation}\label{eq:ibp}
+ \E S_v H=\E\sum_i v(x_i)\partial_i H .
+\end{equation}
+Indeed the density vanishes at collisions and the two ordered contributions from each pair combine to give $D_v$. This also holds for the piecewise differentiable tests below by approximation, and for polynomial growth by the Gaussian tails.
+
+Put $M=\sum_i\delta_{x_i}-n\bar\mu_n$. Expanding and using $\E S_v=0$ gives
+\begin{align}
+ \frac{S_v}{\gamma n}
+  &=L_n(\mathcal T_n v)
+    -\frac{(M\otimes M)(D_v)-\E(M\otimes M)(D_v)}n
+    +\frac{1-1/\gamma}{n} L_n(v') .\label{eq:score}
+\end{align}
+The double integral has bounded second moment. To see this, \eqref{eq:poin} applied to the real and imaginary parts of $e^{i\xi x}$, then to the squares of their centered sums using the same chamber inequality, gives
+$\|L_n(e^{i\xi x})\|_4\le C|\xi|$.
+Fourier inversion expresses $D_v$ as an integral of
+\[
+ i\xi e^{i\lambda\xi x}e^{i(1-\lambda)\xi y}
+ \quad(0\le\lambda\le1)
+\]
+against $\widehat v(\xi)\,d\xi\,d\lambda/(2\pi)$. Hölder's inequality and $\int|\xi|^3|\widehat v(\xi)|\,d\xi<\infty$ give the assertion. The derivatives in $x$ of the divided differences are bounded and equicontinuous, so weak convergence and \eqref{eq:poin} permit replacement of $\mathcal T_n$ by $\mathcal T$ in \eqref{eq:score}. We conclude that
+\begin{equation}\label{eq:lin}
+ \frac{S_v}{\gamma n}=L_n(\mathcal T v)+o_{L^2}(1).
+\end{equation}
+
+
+\subsection*{Density of the derivatives}
+On $(a,b)$ the derivative of \eqref{eq:euler} identifies
+\[
+ \mathcal T v=2\pi\,\mathfrak H(v\rho),
+ \qquad \mathfrak H f(x)=\frac1\pi\pv\int_{\R}\frac{f(y)}{x-y}\,dy ,
+\]
+with all densities extended by zero. We claim that the derivatives $(\mathcal T v)'$ are dense in $L^2(\mu)$. Suppose $q$ is orthogonal to all of them. Since $\rho$ is bounded, $q\rho\in L^2(dx)$. The Hilbert transform is skew-adjoint on this space and commutes with differentiation on $H^1$, as follows from its Fourier multiplier $-i\operatorname{sgn}\xi$. Hence
+\[
+ \int \mathfrak H(q\rho)(v\rho)'\,dx=0.
+\]
+On each compact subinterval of $(a,b)$ both $\rho$ and $1/\rho$ belong to $H^1$ by Proposition~\ref{prop:equilibrium}. Any compactly supported smooth function there can thus be approximated in $H^1$ by products $v\rho$, by smoothing its quotient by $\rho$ and using the one-dimensional $H^1$ product inequality. Consequently $\mathfrak H(q\rho)$ is constant on $(a,b)$.
+
+After an affine change to $(-1,1)$ let $f$ denote the transformed $q\rho$. Let $T_k$ and $U_{k-1}$ be the Chebyshev polynomials given by $\cos(k\varphi)$ and $\sin(k\varphi)/\sin\varphi$ at $\cos\varphi$. On this interval,
+\begin{equation}\label{eq:hilbert}
+ \mathfrak H\big(\sqrt{1-z^2}\,U_{k-1}(z)\mathbf1_{|z|<1}\big)(x)=T_k(x),
+ \qquad k\ge1 .
+\end{equation}
+For $k=1$ this follows by writing $1-z^2=(1-x^2)+(x-z)(x+z)$ and using the zero principal value for the arcsine law. For $k=2$ use $U_1(z)=2z$ and $\int_{-1}^1\sqrt{1-z^2}\,dz=\pi/2$. The three-term recurrence and orthogonality to the constant for higher $U_j$ give the rest. By skew-adjointness, $\int_{-1}^1 f T_k=0$ for every $k\ge2$. Matching its two remaining moments to an affine function times the arcsine density and using polynomial density in continuous functions now gives
+\[
+ f(x)=\frac{A_0+A_1 x}{\sqrt{1-x^2}}.
+\]
+Square integrability forces $A_0=A_1=0$. This proves the claim.
+
+\subsection*{Identification of the limiting covariance}
+For continuous $f$ with square integrable derivative against $\mu$, Parseval's identity and Proposition~\ref{prop:equilibrium} give, for the absolutely continuous tests in use,
+\[
+ \sum_{k\ge1} k^2 f_k^2
+ =\frac{2R^2}{\pi}\int_{-1}^1 |f'(c+R z)|^2\sqrt{1-z^2}\,dz
+ \le C_s\int |f'|^2\,d\mu .
+\]
+Thus $\mathcal V_s$ is continuous in this derivative seminorm. For every $g\in\mathcal A$,
+\begin{equation}\label{eq:dual}
+ \mathcal V_s(\mathcal T v,g)=\frac1\gamma\int v g'\,d\mu .
+\end{equation}
+Indeed the $k$th coefficient of $\mathcal T v$ is
+\[
+ (\mathcal T v)_k=4\int_{-1}^1 v(c+R z)\rho(c+R z) U_{k-1}(z)\,dz.
+\]
+This follows from \eqref{eq:hilbert} by expanding $v(c+R z)\rho(c+R z)/\sqrt{1-z^2}$ in the orthogonal $U_j$ basis for the semicircle weight. The series of weighted polynomials converges in ordinary $L^2(dz)$, and the transformed series also converges in the arcsine norm by orthogonality of the $T_k$. Uniqueness of the ordinary $L^2$ limit identifies the coefficients. Formula \eqref{eq:dual} follows first for $g(x)=T_k((x-c)/R)$ on $[a,b]$ and then by approximating the derivative with polynomials in $L^2(\mu)$.
+
+Equations \eqref{eq:ibp} and \eqref{eq:lin}, applied to $H=L_n(g)$, prove covariance convergence when one test is $\mathcal T v$. Density and \eqref{eq:poin} give it for all the stated tests. For $f=\mathcal T v$ take $H=\exp(i z L_n(f))$. Its characteristic function $\phi_n(z)$ satisfies
+\[
+ \phi_n'(z)=-z\,\mathcal V_s(f,f)\phi_n(z)+o(1)
+\]
+uniformly for $z$ in a compact set, since $n^{-1}\sum v(x_i)f'(x_i)$ tends in $L^1$ to its integral against $\mu$. The finitely many jumps cause no difficulty because $\mu$ has no atoms. Integration gives the Gaussian limit. The same density argument and the Cramér--Wold device finish the proof.
+\end{proof}
+
+\section{Tilted lattice distributions and exact conditioning}\label{sec:lattice}
+Differentiating the integral in \eqref{eq:loggas} gives
+\begin{align}
+ K_n'(s)&=\gamma n\,\E_s\sum_i g_s(x_i),\label{eq:mean}\\
+ K_n''(s)&=(\gamma n)^2\Var_s\Big(\sum_i g_s(x_i)\Big)-2K_n'(s).
+ \label{eq:second}
+\end{align}
+For every $s_n\to s$, Theorem~\ref{thm:gas} gives the limit of $K_n''(s_n)/d$ as $\gamma\mathcal V_s(g_s,g_s)-2F'(s)$. This is continuous by \eqref{eq:cheb} and the squared-derivative bound there. Hence the convergence is locally uniform, and integration identifies the limit as $F''(s)$.
+
+The following observation gives both strict positivity and a local limit theorem. In a compact set of tilts there exist $c_1,c_2>0$ such that, except on an event of probability $\le e^{-c_1d}$, at least $c_2d$ of the conditional Bernoulli variables in Section~\ref{sec:marks} have parameters in $[c_2,1-c_2]$. In fact, for any converging sequence of tilts choose two closed intervals strictly inside the limiting support and separated from zero, one of each sign. Lemma~\ref{lem:laplace} supplies a positive fraction of the particles in each, with exponentially small exceptional probability. A subsequence argument gives uniformity. In particular
+\begin{equation}\label{eq:damping}
+ \begin{aligned}
+ \E_s\Var_s(J\mid x)&\ge c d,\\
+ \left|\E_s\big[H(x)e^{iz J}\big]\right|
+ &\le e^{-c d z^2}+e^{-c d}\qquad (|z|\le\pi,\ |H|\le1)
+ \end{aligned}
+\end{equation}
+for some $c>0$ and all large $n$. The second line uses $|1-q+qe^{iz}|^2=1-4q(1-q)\sin^2(z/2)$. Since $K_n''=\Var_s J$, the first gives $F''>0$.
+
+\begin{proposition}\label{prop:llt}
+With $m_s=K_n'(s)$, uniformly over compact sets of tilts and all integers $j$,
+\[
+ \sqrt d\,\PP_s(J=j)=
+ \frac{1}{\sqrt{2\pi F''(s)}}\exp\left(-\frac{(j-m_s)^2}{2d F''(s)}\right)+o(1).
+\]
+\end{proposition}
+\begin{proof}
+Along $s_n\to s$, Taylor's formula with the locally uniform second derivative limit gives
+\[
+ K_n(s_n+z/\sqrt d)-K_n(s_n)-z m_{s_n}/\sqrt d\longrightarrow z^2 F''(s)/2
+\]
+for real $z$. Thus $(J-m_{s_n})/\sqrt d$ converges to the indicated normal law. On $[-\pi\sqrt d,\pi\sqrt d]$ its characteristic function is bounded by $e^{-c z^2}+e^{-cd}$ by \eqref{eq:damping}. Fourier inversion and $L^1$ convergence to the Gaussian transform give the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pressure}]
+The derivative limits and the values at zero were proved above. The range of $F'$ is $(0,1)$ by \eqref{eq:angle}, its expansion at $\theta=0$ and reflection. Positivity of $v_0$ and $v_d$ gives strict convexity of $K_n$ and existence of the unique finite saddle point for every $0<j<d$. If $j/d\to p\in(0,1)$ the saddle points converge to $(F')^{-1}(p)$ by monotonicity. Proposition~\ref{prop:llt} and \eqref{eq:mark} now prove \eqref{eq:equiv} and the interior of \eqref{eq:ldpv}. For completeness, we give the endpoint argument in the joint calculation of Section~\ref{sec:joint}; it does not require a local theorem at diverging tilts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Choose $s_n$ with $K_n'(s_n)=m$. Under this tilt conditioning on $J=m$ costs a factor of order $\sqrt d$ by Proposition~\ref{prop:llt}. Consequently the rank and the empirical measure retain their exponential concentration from Lemma~\ref{lem:laplace}. To pass to the normalization of the optimizer we also need $n^{-1}\sum x_{i,+}^2\to e^{2s}p$. In the marked integral at $J=m$ the positive variables contribute a homogeneous polynomial of degree $m-r$ in each chamber with $r$ positive coordinates. Its radial power including the Jacobian is $m-1$. Hence
+\begin{equation}\label{eq:radial}
+ \gamma n e^{-2s_n}\sum_i x_{i,+}^2\ \big|\ \{J=m\}
+ \ \sim\ \chi^2_m .
+\end{equation}
+This gives the desired exponential concentration by the elementary chi-square moment generating function. Proposition~\ref{prop:coupling} finishes the proof.
+\end{proof}
+
+\subsection{Probability ratios and intermediate deviations}
+The same saddle points describe the tails relevant to \eqref{eq:sdp}. Suppose $m/d$ stays in a compact subinterval of $(0,1)$, $s_n>0$ solves $K_n'(s_n)=m$ and $s_n\sqrt d\to\infty$. For fixed integers $a\ge0$ and $b\ge1$,
+\begin{equation}\label{eq:tail}
+ \sum_{l\ge0}v_{m+a+bl}
+  =(1+o(1))\,v_m\frac{e^{-a s_n}}{1-e^{-b s_n}},
+\end{equation}
+with coefficients outside $[0,d]$ set to zero. Indeed the ratio of tilted masses at $m+a+bl$ and $m$ tends to one whenever $a+bl=o(\sqrt d)$, and is uniformly bounded by Proposition~\ref{prop:llt}. A geometric random index with weights proportional to $e^{-bls_n}$ is $o_{\PP}(\sqrt d)$, giving \eqref{eq:tail}. The lower-tail formula follows by reflection.
+
+For example, the probability that \eqref{eq:sdp} is unbounded divided by the probability of an attained optimum is asymptotic to $1/(e^{s_n}-1)$ by \cite[Corollary~1.5]{AB}. The probability that the homogeneous constraints admit a nonzero positive semidefinite solution is asymptotic to $v_m/\sinh s_n$ by \cite[Theorem~1.2, (3)]{AB} and the conic Gauss--Bonnet identity. Indeed the relevant parity sum is $2\sum_{l\ge0}v_{m+1+2l}$.
+
+Furthermore, whenever $s_n\to s$, $a_n\to\infty$ and $a_n/\sqrt d\to0$, the variables
+\[
+ (J-m_{s_n})/(a_n\sqrt d)\quad\text{under }\PP_{s_n}
+\]
+satisfy a large deviation principle of speed $a_n^2$ with rate $x^2/(2F''(s))$. Taylor's formula at $s_n$ with increment $z a_n/\sqrt d$ gives the limiting scaled log moment generating function $z^2 F''(s)/2$. The differentiable Gärtner--Ellis theorem applies on the entire line.
+
+
+\begin{corollary}\label{cor:finiteorthant}
+For all sufficiently large $n$ the orthant inequality holds strictly for $C_n$ simultaneously at every $h\ge0$ other than $1$. In fact for an absolute $c>0$ and every real $s$,
+\[
+ \frac{K_n(s)}d-\log\frac{1+e^s}{2}\ \ge\ c\min(s^2,1).
+\]
+\end{corollary}
+\begin{proof}
+At zero the difference and its first derivative vanish, and the limiting second derivative is $8/\pi^2-3/4>0$. Theorem~\ref{thm:pressure} gives a uniform quadratic bound on a neighborhood of zero. For $s$ in a compact negative interval away from zero use Corollary~\ref{cor:strict} and uniform convergence. For $e^s\le h_0<2/\sqrt3-1$ the bound $e^{K_n(s)/d}\ge v_0^{1/d}\to1/\sqrt3$ suffices and also covers $h=0$. Reflection treats positive $s$. There are only three fields to consider.
+\end{proof}
+
+\section{Individual rank strata and the two Pataki bounds}\label{sec:joint}
+The distinction between a constraint on $J$ and a constraint on rank is important here. In the preceding ensemble the fraction of positive eigenvalues is selected by the potential. In a single stratum we prescribe this fraction as well. Put
+\[
+ F_\alpha(s)=M_{s,\alpha}+\tfrac34,\qquad
+ K_{n,l}(s)=\log\frac{Z_{n,l}(s)}{Z_n(0)}
+           =\log\sum_j\Phi_{j,l}e^{sj},\qquad
+ I_\alpha(p)=\sup_s\{sp-F_\alpha(s)\}.
+\]
+The unnormalized convention for $K_{n,l}$ includes the cost of prescribing the rank. The maximizer defining $M_{s,\alpha}$ will be denoted by $\mu_{s,\alpha}$.
+
+\begin{theorem}\label{thm:joint}
+Suppose $l/n\to\alpha$ and $j/d\to p$. The coefficient $\Phi_{j,l}$ is positive exactly when
+\begin{equation}\label{eq:pataki}
+ d_l\le j\le d-d_{n-l}.
+\end{equation}
+Along every sequence of positive coefficients,
+\begin{equation}\label{eq:joint}
+ \lim_{n\to\infty}d^{-1}\log\Phi_{j,l}=-I_\alpha(p).
+\end{equation}
+For $0<\alpha<1$, $F_\alpha$ is strictly convex and differentiable, with derivative range $(\alpha^2,2\alpha-\alpha^2)$. At fixed rank $l$, the conditional law of $J/d$ under $\PP_s$ concentrates exponentially at $F_\alpha'(s)$.
+\end{theorem}
+
+We shall strengthen \eqref{eq:joint} to a relative equivalent in the open range in Section~\ref{sec:hard}. The two boundary curves in \eqref{eq:pataki} are the Pataki bounds from \cite[Remark~3.6]{AB}.
+
+\begin{proof}
+The support is immediate from Section~\ref{sec:marks}. Lemma~\ref{lem:laplace} gives $K_{n,l}/d\to F_\alpha$. The coefficient bound $\Phi_{j,l}\le\exp(K_{n,l}(s)-sj)$ gives the upper bound in \eqref{eq:joint}.
+
+For a pair of positive measures $(\nu_+,\nu_-)$ on $[0,\infty)$ of masses $\alpha,1-\alpha$, write
+\[
+ \begin{aligned}
+ H_s(\nu_+,\nu_-)
+  ={}&\sum_{\pm}\left(\iint\log|x-y|\,d\nu_\pm(x)d\nu_\pm(y)
+                   -\tfrac12\int x^2\,d\nu_\pm(x)\right)\\
+ &+2\iint\log(e^s x+y)\,d\nu_+(x)d\nu_-(y).
+ \end{aligned}
+\]
+Scaling the positive side by $e^s$ and reflecting the second measure shows that
+\begin{equation}\label{eq:Hpair}
+ F_\alpha(s)=\tfrac34+\alpha^2 s+\max H_s .
+\end{equation}
+The optimizer is unique. The functions $H_s$ vary Lipschitz continuously in $s$ with a common constant on their finite domains. Maximizers converge weakly as $s$ varies, by the compactness and truncation argument in Lemma~\ref{lem:laplace}. Evaluating difference quotients at the two optimizers therefore gives
+\begin{equation}\label{eq:fixedder}
+ F_\alpha'(s)=\alpha^2+
+    2\iint_{x>0>y}\frac{x}{x-y}\,d\mu_{s,\alpha}(x)d\mu_{s,\alpha}(y).
+\end{equation}
+Indeed the integrand is bounded and only the pair $(0,0)$ needs attention in the compact part of the domain. Neither limiting measure has an atom there. For $0<\alpha<1$ the mixed term in $H_s$ is strictly convex as a function of $s$ for any finite-energy pair. Evaluating at the maximizing pair at an intermediate parameter proves strict convexity of the maximum.
+
+As $s\to-\infty$, $\max H_s$ decreases to the maximum with $\log(e^s x+y)$ replaced by $\log y$. Denote the resulting functional by $H_{-\infty}$. To justify passage of the maximum, take limit points of maximizers, bound the limiting values above by the functionals at each fixed larger parameter, and use upper semicontinuity and monotone convergence. Splitting the confining quadratic term among the pair integrals gives bounded-above kernels as before. The limiting maximum is finite by compactly supported trials away from zero. Reflection gives $F_\alpha(s)=s+F_{1-\alpha}(-s)$. The endpoint slopes and the derivative range follow. Exponential concentration of $J/d$ conditionally on $r=l$ follows by applying the exponential Markov inequality at $s\pm\eta$ and using differentiability at $s$.
+
+For an interior $p$, take $s$ with $F_\alpha'(s)=p$. Under $\PP_s$ conditionally on $r=l$, the empirical measure converges to $\mu_{s,\alpha}$. Thus the conditional Bernoulli mean, including the deterministic $d_l$, divided by $d$ tends in probability to $p$ by \eqref{eq:fixedder}. With probability tending to one at least $c d$ Bernoulli parameters lie in $[c,1-c]$ for some $c>0$. On this event, when the mean differs from $j$ by $o(d)$, a common exponential tilt of the Bernoulli sum by $o(1)$ brings its mean to $j$. Indeed the derivative of the mean is the variance, bounded below by a positive multiple of $d$ on a fixed neighborhood of zero. The cost of this tilt on the target atom is $e^{o(d)}$. At the new integer mean the probability is at least $c'/\sqrt d$. For this last assertion one can use the Fourier argument of Proposition~\ref{prop:llt}: the log characteristic function of the centered sum is $-z^2\Var/2+O(d|z|^3)$ for small $z$, and the same damping holds. One may choose a deterministic $o(d)$ window with probability tending to one. Consequently
+\[
+ \PP_s(J=j\mid r=l)=e^{-o(d)}.
+\]
+Using \eqref{eq:mark} proves the lower bound.
+
+At $p=\alpha^2$ the required lower bound is $\tfrac34+\max H_{-\infty}$. In the unscaled mixed product select only the negative-side variables $y$ in all factors, and then switch $j-d_l=o(d)$ of the selections to the positive-side variable $x$. On trial supports in $[\eta,\eta^{-1}]$ this costs at most a factor $\exp(o(d))$ for each fixed $\eta>0$. The Jensen argument of Lemma~\ref{lem:laplace} gives the energy $H_{-\infty}$ of the trial pair. Approximation by such trials is valid as before, now with the additional one-body integral of $\log y$, which is finite at the optimum when both masses are positive. A vanishing side uses a fixed bounded trial density. This proves the lower bound including $\alpha=0,1$. The other endpoint follows by reflection.
+\end{proof}
+
+\begin{proof}[Endpoint conclusion of Theorem~\ref{thm:pressure}]
+We have $\lim_{s\to-\infty}F(s)=-\tfrac12\log3$ by \eqref{eq:angle}. This limit equals $F_0(0)$ since the positive half-line is excluded in the limiting energy problem. More explicitly, the maximizers \eqref{eq:mu} converge to a measure supported on $(-\infty,0]$. Upper semicontinuity of $\mathcal E_0$ and $\mathcal E_s\le\mathcal E_0$ for $s\le0$ give the upper bound $F_0(0)$ and the reverse bound follows by restriction. For $j/d\to0$ choose any feasible $l$ in \eqref{eq:pataki}. Such an $l$ exists since the successive integer intervals overlap or meet at adjacent integers, and necessarily $l/n\to0$. Formula \eqref{eq:joint} bounds $v_j$ below on the required scale. The upper bound follows by $v_j\le e^{K_n(s)-js}$ and $s\to-\infty$. Reflection finishes the argument.
+\end{proof}
+
+In particular $J/d$ has a large deviation principle on $[0,1]$ with rate $I$ and speed $d$: there are only $d+1$ possible values and \eqref{eq:ldpv} applies along every sequence. For given $p\in(0,1)$, the rate $I_\alpha(p)$ equals $I(p)$ precisely at $\alpha=\theta/\pi$. Indeed at the unrestricted saddle $s$, restriction to another sign mass strictly lowers the maximal energy. At the correct mass the two maximizing measures coincide and the derivatives agree. Thus \eqref{eq:joint} also gives the exponential cost of each conditional rank under \eqref{eq:sdp}.
+
+
+\section{A local limit theorem with prescribed rank}\label{sec:hard}
+For a fixed rank fraction the equilibrium law can change from one interval to two. When the two intervals separate, one of the inner endpoints stays at zero and the density there diverges. When they meet, a statistic of the two parts is still subject to the exact count on each side. We prove a single result covering sequences that cross this change.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:fixed}
+For $0<\alpha<1$ we have $F_\alpha\in C^2(\R)$ and $F_\alpha''(s)>0$. Whenever $l/n\to\alpha$ the functions $K_{n,l}/d$ converge to $F_\alpha$ in $C^2$ on compact sets. The variance coefficient $F_\alpha''(s)$ is continuous in both parameters. Uniformly on compact subsets of
+\[
+ 0<\alpha<1,\qquad \alpha^2<p<2\alpha-\alpha^2,
+\]
+with $\alpha=l/n$, $p=j/d$ and $K_{n,l}'(s_n)=j$,
+\begin{equation}\label{eq:equivfixed}
+ \Phi_{j,l}=(1+o(1))\,
+ \frac{\exp(K_{n,l}(s_n)-j s_n)}
+      {\sqrt{2\pi d F_{l/n}''(s_n)}} .
+\end{equation}
+Proposition~\ref{prop:llt} holds conditionally on $r=l$ with $K_{n,l}'(s)$ and $F_{l/n}''(s)$ in place of $m_s$ and $F''(s)$, locally uniformly in $s$ and $l/n\in(0,1)$.
+\end{theorem}
+
+Fixed filling fractions in separated intervals are a classical topic in matrix models. In particular Borot and Guionnet \cite{BG} obtain much more detailed expansions in the regular analytic multi-cut setting. Our proof uses the order of the real particles to treat the singular endpoint and the meeting of the intervals without separation estimates. The last step of \eqref{eq:equivfixed} is a lattice statement for the extra integer $J$.
+
+\subsection{The support with a prescribed sign mass}
+Fix $s\in\R$, $0<\alpha<1$, and put $\mu=\mu_{s,\alpha}$. Write $c_+=e^{-2s}$, $c_-=1$, so $V_s'(x)=c_i x$ on sign $i$. Denote the Cauchy transform by $G(z)=\int(z-x)^{-1}\,d\mu(x)$ and put $M=\int V_s'\,d\mu$.
+
+\begin{lemma}\label{lem:support}
+If $M=0$, then $\mu=\mu_s$. Otherwise each half-line carries a single interval of support, with a gap between them. On the side of sign $M$ the interval reaches zero, with density comparable to $|x|^{-1/2}$ there. At the other three endpoints the density is $O(\sqrt{|x-e|})$ near the endpoint $e$. The density is positive and real analytic inside each of the two intervals.
+\end{lemma}
+
+\begin{proof}
+Displace the measure by $x\mapsto x+\epsilon v(x)$ for Lipschitz $v$ vanishing at zero. For small $|\epsilon|$ this preserves the signs and order. Differentiating the energy is justified by the bounded divided difference and the finite second moment, giving
+\[
+ \int V_s' v\,d\mu=\iint D_v(x,y)\,d\mu(x)d\mu(y).
+\]
+Applied to the real and imaginary parts of $x/(z-x)$ this gives
+$zG(z)^2=\int xV_s'(x)/(z-x)\,d\mu(x)$.
+For $i\ne j$ in $\{+,-\}$ it follows that
+\begin{equation}\label{eq:root}
+ (G(z)-c_i z/2)^2
+ =c_i^2 z^2/4-c_i+(c_j-c_i)\int_{\text{side }j}\frac{x}{z-x}\,d\mu(x)-\frac Mz.
+\end{equation}
+The right side is real analytic on the open half-line $i$, positive near infinity. Its integral term before multiplication by $c_j-c_i$ lies between $-1$ and $0$ there. At zero the right side is dominated by $-M/z$ if $M\ne0$, and tends to $-\int c_{\operatorname{sgn}x}\,d\mu(x)<0$ if $M=0$.
+
+By Stieltjes inversion the density on side $i$ is $1/\pi$ times the square root of the negative part of the right side. Indeed the transform has bounded boundary values on compact subsets away from zero, by \eqref{eq:root}, and there are no atoms. This proves compactness, the assertions at zero, and the stated upper bound at every other endpoint. In particular the logarithmic potential $U$ is continuous, since the density belongs to $L^p$ for some $p>1$ and has compact support.
+
+On each half-line $2U-V_s$ is constant on the support and at most this constant elsewhere on that side. To see this, transfer an infinitesimal amount of mass from the normalized restriction on that side to any bounded interval density there, then use continuity. An internal gap on one side is impossible since $(2U-V_s)''<0$ in the gap. When $M=0$ both sides reach zero, so their constants agree, proving unrestricted optimality by the energy comparison used for \eqref{eq:euler}.
+
+In the separated case, a zero of the analytic radicand inside an interval must have even order. There $G$ from the upper half-plane would extend analytically across a neighborhood, with real part $c_i x/2$ on the interval. The imaginary part has a fixed sign, so its vanishing order at such a zero must be at least two. At the zero $x_0$, differentiation from above by dominated convergence then yields
+$G'(x_0)=-\int(x_0-y)^{-2}\,d\mu(y)<0$,
+contradicting the positive real derivative $c_i/2$. This proves positivity in the interiors.
+\end{proof}
+
+\subsection{Ordered particles and the boundary condition}
+In the next two subsections the law is \eqref{eq:loggas} at $s_n\to s$ on the ordered chamber with exactly $l$ positive coordinates, $l/n\to\alpha\in(0,1)$. Centered sums and expectations refer to this law. The Poincaré and linearization arguments \eqref{eq:poin}--\eqref{eq:lin} apply with $\mu=\mu_{s,\alpha}$ and any $v\in C_c^\infty(\R)$ satisfying $v(0)=0$. This removes the boundary term at the wall. The identity for $\int 2V_{s_n}\,d\bar\mu_n$ is unchanged since the chamber is invariant under dilation. The limiting moment also equals one by dilation at the constrained optimum.
+
+For a statistic $H_n(x)$ with coordinate Lipschitz constants bounded by $B$ on the ordered chamber, the functional
+\[
+ h\mapsto \Cov(H_n,L_n(h))
+\]
+is controlled by the derivative of $h$. We use bilinear covariance also for complex variables. Write $S=\sum_i x_i$. For real $H_n$ and increasing Lipschitz $h$,
+\begin{equation}\label{eq:ordered}
+ |\Cov(H_n,L_n(h))|\le B\,\Cov(S,L_n(h))
+       \le\frac B{\gamma c_0}\int h'\,d\bar\mu_n .
+\end{equation}
+For the first inequality use positive association on $BS\pm H_n$. One may equivalently assume these two functions are increasing, which holds for all statistics used below. The ordered chamber is a sublattice under coordinatewise minima and maxima. Each difference factor has log-supermodular density there, since the mixed derivative of $\log(y-x)$ on $x<y$ is positive. The product, extended by zero outside the chamber, satisfies the lattice condition. The FKG inequality \cite{FKG} applies by discretizing on a bounded box, followed by truncation and passage to the limit. In particular one may impose additional coordinate interval restrictions and multiply by positive single-coordinate weights.
+
+For the second inequality compare the density tilted by $e^{\epsilon S}$, $\epsilon>0$, with the original law translated to the right by $a=\epsilon/(\gamma n c_0)$. On their common domain the ratio of translated to tilted densities is proportional to
+\[
+ \exp\left(\sum_i\big[\gamma n(V_{s_n}(x_i)-V_{s_n}(x_i-a))-\epsilon x_i\big]\right),
+\]
+an increasing function. To restrict the tilted law to the common domain one conditions on the increasing event that the smallest positive coordinate exceeds $a$. For the translated law one conditions on the decreasing event that the largest originally negative coordinate is still negative. Positive association before and after these restrictions proves stochastic domination of the tilted law by the translated law. Differentiation at $\epsilon=0$ gives \eqref{eq:ordered}.
+
+Apply \eqref{eq:ordered} to primitives of continuous compactly supported derivatives, decomposing each derivative into its two signs. Along a subsequence there are bounded densities $q_H,q_0$ relative to $\mu$ such that
+\begin{equation}\label{eq:response}
+\begin{gathered}
+ \Cov(H_n,L_n(h))\to\int q_H h'\,d\mu,\qquad
+ \Cov(S,L_n(h))\to\int q_0 h'\,d\mu,\\
+ |q_H|\le 2B q_0,\qquad 0\le q_0\le(\gamma c_0)^{-1}.
+\end{gathered}
+\end{equation}
+Indeed the second functional is a positive measure dominated by $(\gamma c_0)^{-1}\bar\mu_n$ and the first is dominated in each real component by $B$ times the second. Weak compactness gives the claims, and the bounds and uniform integrability extend them to $h\in\mathcal A$. The factor two allows for complex $H_n$.
+
+We next prove the extra boundary condition in the separated case. By \eqref{eq:lin} and \eqref{eq:ibp} the response to $S$ satisfies
+\begin{equation}\label{eq:respid}
+ \gamma\int q_0(\mathcal T v)'\,d\mu=\int v\,d\mu,\qquad v(0)=0.
+\end{equation}
+Assume the interval with endpoint zero is positive. On it choose $v(x)=1-e^{-x/\delta}$ and choose $v=1$ on the negative interval. These prescriptions extend to a compactly supported smooth function, with the transition on the negative side placed in the gap. On the support,
+\[
+ (\mathcal T v)'=c_i(v+xv')-2\int\partial_x D_v(x,y)\,d\mu(y).
+\]
+For $x$ in the negative interval the integral is nonpositive since $v(x)=1$, $v'(x)=0$ and $v(y)\le1$. On the positive side the positive-positive contribution to $-\partial_xD_v$ is nonnegative. For $0\le y\le\delta$ it is at least
+\[
+ \delta^{-2}\int_0^1 z e^{-(z x+(1-z)y)/\delta}\,dz
+ \ge\frac{1}{2\delta^2}e^{-1-x/\delta}.
+\]
+This yields a lower bound $c\delta^{-3/2}e^{-x/\delta}$ after integration, since $\mu([0,\delta])\ge c'\sqrt\delta$. The mixed term costs at most $C(1+\delta^{-1})e^{-x/\delta}$ by the gap. For all sufficiently small $\delta$, $(\mathcal T v)'$ is thus nonnegative on both intervals and at least $c''\delta^{-3/2}$ on $[0,\delta]$. From \eqref{eq:respid} and \eqref{eq:response},
+\begin{equation}\label{eq:pin}
+ \int_{|x|\le\delta}|q_H|\,d\mu=O_B(\delta^{3/2}).
+\end{equation}
+The same proof after reflection covers a negative interval at zero. This estimate is the point at which the wall enters the limiting covariance. A bounded response alone would allow mass of order $\sqrt\delta$ at this endpoint.
+
+\subsection{Uniqueness of the response}
+\begin{lemma}\label{lem:unique}
+Let $q$ be bounded, with \eqref{eq:pin} in the separated case, and assume
+\[
+ \int q(\mathcal T v)'\,d\mu=0\qquad
+ (v\in C_c^\infty(\R),\ v(0)=0).
+\]
+Then $q=0$ almost everywhere for $\mu$.
+\end{lemma}
+\begin{proof}
+It suffices to consider real $q$. Write $\rho$ for the density of $\mu$ and $f=q\rho$. Testing on each open interval away from zero gives that $\mathfrak H f$ is constant there. Indeed $\mathcal T v=2\pi\mathfrak H(v\rho)$ on the intervals by the Euler equations, and we may take $v\rho$ to be any smooth function with support compactly contained in one such open interval. The skew-adjoint identity used here also follows directly by pairing the distributional Hilbert transform with a smooth compactly supported derivative, since $f$ is integrable with compact support.
+
+When $\mu=\mu_s$, the two constants on either side of zero must agree. Otherwise $\mathfrak H^2 f=-f$ has a nonzero logarithmic singularity there. Indeed one may cut off the two constants on a small interval about zero, whose Hilbert transform is a sum of logarithms, while the transform of the remaining $L^2$ function is bounded near zero. This contradicts boundedness of $f$. The single-interval argument in Theorem~\ref{thm:gas} now applies.
+
+In the separated case let $e_1<\cdots<e_4$ be the endpoints and set
+\[
+ P(z)=\sqrt{\prod_{i=1}^4(z-e_i)},\qquad
+ B(z)=\int\frac{f(x)}{z-x}\,dx,
+\]
+taking the branch $P(z)\sim z^2$ off the two intervals. At every endpoint the total variation of $f(x)\,dx$ within distance $\delta$ is $O(\delta^{3/2})$, by Lemma~\ref{lem:support} and \eqref{eq:pin}. The sum of the two boundary values of $B$ on an open interval is twice a real constant, say $2b_i$. Hence $(B-b_i)/P$ extends holomorphically across the open interval. For clarity, the distributional limits of $B(x\pm i\epsilon)$ are $\pi\mathfrak H f\mp i\pi f$ by the Cauchy kernel identity. The two traces of the quotient agree, and integration by parts in the two half-planes gives zero distributional $\bar\partial$ across each compact interior segment.
+
+The same quotient has removable singularities at the endpoints of that interval. In planar area measure $B$ is locally in $L^{3/2}$ by integration of the Cauchy kernel against a finite measure, and $1/P$ is locally in $L^3$. Thus the quotient is locally integrable in area and can have at most simple poles, by the Laurent coefficient formula on circles. Approaching an endpoint along the adjacent real gap gives bounded $B$ by the $O(\delta^{3/2})$ estimate and dyadic summation. The resulting growth of the quotient is at most inverse square root, excluding a pole.
+
+It follows that $P B'$ is entire: locally $B=b_i+P h$ for an analytic $h$ and $P P'$ is polynomial. At infinity $P B'$ is bounded, so it is constant. The integral of $B'$ around one of the two intervals is zero, whereas that of $1/P$ is nonzero, being twice a fixed-phase integral with integrable endpoint singularities. The constant is therefore zero and $B$ vanishes by its decay at infinity. This implies $f=0$.
+\end{proof}
+
+
+\subsection{The fixed-rank covariance and local probabilities}
+For Lipschitz $f\in\mathcal A$, take $H_n=L_n(f)$ in \eqref{eq:response}. Every subsequential response $q_f$ satisfies
+\begin{equation}\label{eq:solve}
+ \gamma\int q_f(\mathcal T v)'\,d\mu=\int v f'\,d\mu
+ \quad (v(0)=0),
+\end{equation}
+by \eqref{eq:ibp} and \eqref{eq:lin}, with $v$ smooth and compactly supported. Hence the whole sequence converges by Lemma~\ref{lem:unique}. Define
+\[
+ \mathcal V_{s,\alpha}(f,h)=\int q_f h'\,d\mu .
+\]
+This is the limit of the fixed-rank covariances. By \eqref{eq:poin} it extends to all $f,h\in\mathcal A$ by truncating derivatives outside successively larger intervals. In particular \eqref{eq:solve} gives an integral characterization using only the limiting measure: for a test with unbounded derivative one may first replace it by a Lipschitz test agreeing on the compact support. At $\mu_{s,\alpha}=\mu_s$ the unconstrained covariance is the same. Indeed the order argument on the chamber without a sign constraint gives bounded responses for the unconstrained law as well (there is then no domain restriction in the translation argument). Its response solves \eqref{eq:solve} and uniqueness applies.
+
+For use in \eqref{eq:equivfixed}, the covariance can be evaluated without solving a further integral equation. In the separated case write $I_1,I_2$ for the two support intervals, $P$ as in Lemma~\ref{lem:unique}, and $P_+$ for the boundary value from the upper half-plane. For real $f\in\mathcal A$ put $u(x)=f(x)/(2\gamma)+b_i$ on $I_i$, choosing the two real constants so that
+\[
+ \int_{I_1\cup I_2}\frac{x^k u(x)}{P_+(x)}\,dx=0,\qquad k=0,1 .
+\]
+The system is nonsingular since the means for the weights $1/|P_+|$ on the two intervals are distinct. Then
+\begin{equation}\label{eq:covquad}
+ B_f(z)=\frac{P(z)}{\pi i}\int_{I_1\cup I_2}
+                \frac{u(x)\,dx}{P_+(x)(x-z)},\qquad
+ \mathcal V_{s,\alpha}(f,h)=-\frac1\pi\int h'(x)\operatorname{Im} B_f(x+i0)\,dx .
+\end{equation}
+To verify this, take $B_f$ first as the Cauchy transform of $q_f\rho$. Testing \eqref{eq:solve} on each interval gives
+$2\gamma(\operatorname{Re}B_f(x+i0))'=f'(x)$ there. Thus its real boundary part is of the stated form. The jump of $B_f/P$ is $2u/P_+$ and its decay is $O(|z|^{-3})$. The Cauchy integral of the jump recovers $B_f/P$ exactly: the difference extends across open cuts, is locally integrable in planar area at the endpoints, and has no simple pole there. Indeed along an adjacent real gap the quotient grows at most as the inverse square root by \eqref{eq:pin} and the soft endpoint bounds, and the integral of the jump has the same bound by direct integration. Liouville's theorem and the two conditions at infinity give \eqref{eq:covquad}. The final integral follows by Stieltjes inversion. At the meeting of the intervals use \eqref{eq:cheb}.
+
+The centered sums also satisfy a joint central limit theorem with this covariance. For Lipschitz $f$ and fixed real $z$ take $H_n=e^{izL_n(f)}$. Its real and imaginary parts satisfy the bounds in \eqref{eq:ordered} with $B=|z|\operatorname{Lip}(f)$. Pass to a subsequence on which $L_n(f)$ converges in law, possible by \eqref{eq:poin}, and denote the limiting characteristic function by $\phi$. Equations \eqref{eq:ibp} and \eqref{eq:lin} give
+\[
+ \gamma\int q_H(\mathcal T v)'\,d\mu
+  =iz\phi(z)\int v f'\,d\mu .
+\]
+For this identity use convergence of the bounded empirical average of $v f'$ to a constant. Thus $q_H=iz\phi(z)q_f$. Since the first moments of $L_n(f)$ are uniformly integrable, $\phi'=-z\mathcal V_{s,\alpha}(f,f)\phi$. This determines the limit along every subsequence. Linear combinations and the same tail approximation prove the joint assertion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Differentiating $K_{n,l}$ gives \eqref{eq:mean} and \eqref{eq:second} with fixed-rank expectations. For any $s_n\to s$, $l/n\to\alpha$ in the stated interiors, the preceding covariance argument gives
+\begin{equation}\label{eq:fixedvar}
+ \frac{K_{n,l}''(s_n)}d\longrightarrow
+  \gamma\mathcal V_{s,\alpha}(g_s,g_s)-2F_\alpha'(s).
+\end{equation}
+Here \eqref{eq:fixedder} and the convex first-derivative limit give the mean term. The same limit also reads $F_\alpha'(s)=\int g_s\,d\mu_{s,\alpha}$ by uniform integrability in \eqref{eq:mean}. All these sequential limits are continuous in $(s,\alpha)$. Indeed for a convergent sequence of limiting parameter pairs one may approximate the value at its $k$th pair to within $1/k$ by a finite model with $n\ge k$ and $|l/n-\alpha_k|\le1/k$, and apply the sequential limit once more. This gives local uniform convergence and identifies the right side of \eqref{eq:fixedvar} with $F_\alpha''(s)$ by integration.
+
+For $0<\alpha<1$ both signs still supply macroscopic intervals away from zero. Thus \eqref{eq:damping} holds conditionally on $r=l$, locally uniformly by Lemma~\ref{lem:laplace}. In particular the variance limit is positive. The proof of Proposition~\ref{prop:llt} now applies verbatim to $K_{n,l}$, since the log moment generating function under the fixed-rank tilted law is $K_{n,l}(s+z)-K_{n,l}(s)$. Monotonicity and the range of $F_\alpha'$ bound the finite saddle points locally uniformly in the asserted open region. Evaluating the local theorem at the mean gives \eqref{eq:equivfixed}.
+\end{proof}
+
+\section{Conditional fluctuations of the optimizer spectrum}\label{sec:conditional}
+For $s$ selected by $F'(s)=p$ write $Q=e^{2s}p$. For a function $f$ on $[0,\infty)$ define
+\begin{equation}\label{eq:projtest}
+ \begin{aligned}
+ a_f&=\int \frac{x_+}{\sqrt Q} f'\left(\frac{x_+}{\sqrt Q}\right)d\mu_s(x),\\
+ f^*(x)&=f(x_+/\sqrt Q)-\frac{a_f}{2Q}x_+^2,\qquad
+ b_f=\sqrt\gamma\,\mathcal V_s(f^*,g_s).
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:spectral}
+Suppose $m/d\to p\in(0,1)$. Given $\mathcal O_m$, for any finite collection of $C^2$ tests $f$ with bounded first and second derivatives, the statistics
+\[
+ \sum_i f(\sqrt n\,\lambda_i(X)/|X|)
+\]
+centered by their conditional expectations converge jointly to centered normals with covariance
+\begin{equation}\label{eq:conditional}
+ \mathcal V_s(f^*,h^*)-\frac{b_f b_h}{F''(s)}.
+\end{equation}
+If we condition in addition on a feasible rank $l$ with $l/n\to\alpha\in(0,1)$ and $\alpha^2<p<2\alpha-\alpha^2$, the same assertion holds replacing $F,\mu_s,\mathcal V_s$ throughout by $F_\alpha,\mu_{s,\alpha},\mathcal V_{s,\alpha}$ and selecting $F_\alpha'(s)=p$. Under this additional condition the empirical law in Theorem~\ref{thm:rank} has the corresponding replacement as well.
+\end{theorem}
+
+\begin{proof}
+We give the proof with the unrestricted notation. The fixed-rank assertion uses Theorem~\ref{thm:fixed} and the preceding fixed-rank linear statistics argument in the same places. Choose $s_n$ with $K_n'(s_n)=m$. Under $\PP_{s_n}$ put
+\[
+ q_n=\frac1n\sum_i x_{i,+}^2,\qquad
+ Q_n=\E q_n=e^{2s_n}m/D,\qquad
+ H_n=\sum_i f(x_{i,+}/\sqrt{q_n}).
+\]
+Use $H_n=n f(0)$ on $q_n=0$. By Theorem~\ref{thm:gas}, $n(q_n-Q_n)$ is bounded in $L^2$ and $Q_n\to Q>0$. Linearization yields
+\begin{equation}\label{eq:delta}
+ H_n-\E H_n=L_n(f^*)+o_{\PP}(1).
+\end{equation}
+In detail, on $|q_n-Q_n|\le Q_n/2$ the first-order term in the expansion around $Q_n$ is
+\[
+ -\frac{n(q_n-Q_n)}{2 Q_n}
+ \left(\frac1n\sum_i\frac{x_{i,+}}{\sqrt{Q_n}}
+     f'(x_{i,+}/\sqrt{Q_n})\right).
+\]
+The bracket converges in probability to $a_f$ by weak convergence and moment control, and it is bounded on this event. The remainder is $O(n(q_n-Q_n)^2)$ in view of the derivative bounds and the bounded sample second moment of the positive part there. Off the event, the difference of the normalized and unnormalized sums at $q_n$ and $Q_n$ has absolute value at most
+\[
+ n\|f'\|_\infty\,|1-\sqrt{q_n/Q_n}|
+ \le C n|q_n-Q_n|
+\]
+by Cauchy--Schwarz. This bound applies everywhere, including $q_n=0$. It proves boundedness of $H_n-\E H_n$ in $L^2$ and justifies centering the expansion. The triangular form of the linear statistics theorem gives \eqref{eq:delta}.
+
+Let $B_n=H_n-\E H_n$ and $Y_n=\gamma n e^{-2s_n}\sum_i x_{i,+}^2$. By the radial argument in \eqref{eq:radial}, conditionally on $(J,H_n)$, $Y_n$ has the chi-square law with $J$ degrees of freedom, with value zero for $J=0$. The pair $((Y_n-m)/\sqrt d,B_n)$ has a joint Gaussian limit by \eqref{eq:delta}. The limiting variance in its first coordinate is $F''(s)+2p$ by \eqref{eq:second}, and its cross covariance is $b_f$. For fixed real $z,w$, expanding the conditional chi-square characteristic function gives
+\[
+ \E e^{iz(Y_n-m)/\sqrt d+iwB_n}
+ =\E\left[e^{iz(J-m)/\sqrt d+iwB_n}
+           e^{-z^2J/d+O_z(d^{-1/2})}\right].
+\]
+Since $J/d\to p$ in probability, the joint limit for $((J-m)/\sqrt d,B_n)$ is Gaussian with the same cross covariance and first-coordinate variance $F''(s)$.
+
+Now invert the first lattice variable at $J=m$. The integrands after scaling by $\sqrt d$ have the integrable tail bound of \eqref{eq:damping}, with $H=e^{iwB_n}$. Dividing by the inversion formula at $w=0$ gives the Gaussian conditional characteristic function at first coordinate zero. Its variance is \eqref{eq:conditional} with $h=f$. Taking linear combinations proves the joint result.
+
+Finally the centering may be taken in the conditional law. On the set of typical spectra used for \eqref{eq:damping}, the conditional probability of $J=m$ given the full spectrum is at most $C/\sqrt d$ by Fourier inversion. The complementary event is exponentially unlikely and $|B_n|\le Cn$ by normalization. The fourth moment of $B_n$ is bounded uniformly before conditioning. Indeed for $T=n(q_n-Q_n)$ the chamber Poincaré inequality applied to $T^2$ gives
+\[
+ \Var(T^2)\le C\E(T^2 q_n)\le C'(\E T^4)^{1/2}.
+\]
+Since $\E T^2$ is bounded, this bounds the fourth moment. The centered sum with denominator $\sqrt{Q_n}$ has the same bound by applying the inequality to its square and using the bounded first derivative. The global bound by $C|T|$ above finishes the claim. The local theorem therefore transfers a bounded fourth moment to the conditional law. Uniform integrability gives conditional mean tending to zero and convergence of the conditional covariances. The optimizer identification follows from Proposition~\ref{prop:coupling}, and the fixed-rank law of large numbers follows by the same argument as in Theorem~\ref{thm:rank}.
+\end{proof}
+
+
+\section{The two limiting curves of Amelunxen}\label{sec:leigh}
+In his 2018 study \cite[lines 1289--1311]{Amel}, Amelunxen proposed two asymptotic laws for the same array $\Phi_{j,l}$. Normalizing along $j$ fixes the number $l$ of positive eigenvalues. Normalizing along $l$ fixes the intrinsic-volume index $j$, or equivalently the number of affine constraints in \eqref{eq:sdp}. He conjectured concentration in the first case at Leigh's curve, and in the second case at a curve derived from a Gaussian approximation and a fitted variance. We now compare both predictions with the preceding theorems.
+
+Use the normalization
+\[
+ \ell(\alpha)=\int x_+^2\,d\mu_{0,\alpha}(x),\qquad
+ \mathcal R(\alpha)=-\tfrac12F_\alpha(0).
+\]
+These are Leigh's curve and the index rate of Majumdar, Nadal, Scardicchio and Vivo \cite{MNSV}. In the variables of \cite{Amel}, the eigenvalues have been divided by $\sqrt{\beta n}$ in place of $\sqrt{\beta n/2}$, giving the factor two in the definition of $\ell$ there. The normalization of $\mathcal R$ means that the index probability is $\exp(-2d\mathcal R(\alpha)+o(d))$.
+
+\begin{theorem}\label{thm:leigh}
+The index-normalized conjecture holds. For $l/n\to\alpha$, the distribution with masses $\Phi_{j,l}/\sum_k\Phi_{k,l}$ concentrates at $j/d=\ell(\alpha)$, exponentially outside every fixed neighborhood. For $0<\alpha<1$ the local normal approximation of Theorem~\ref{thm:fixed} holds.
+
+For $j/d\to p\in(0,1)$ the dimension-normalized distribution with masses $\Phi_{j,l}/v_j$ concentrates at $l/n=\theta(p)/\pi$ as in Theorem~\ref{thm:rank}. No constant $C$ makes this curve a minimizer for every $p$ of the proposed expression
+\begin{equation}\label{eq:fit}
+ \frac{(p-\ell(\alpha))^2}{1-|2\alpha-1|}
+       +4 C\,\mathcal R(\alpha),
+ \qquad 1-\sqrt{1-p}\le\alpha\le\sqrt p .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first conclusion is Theorem~\ref{thm:joint} with $s=0$ and $F_\alpha'(0)=\ell(\alpha)$, with the endpoints also immediate from \eqref{eq:pataki}. The second concentration statement follows from Proposition~\ref{prop:coupling} and Theorem~\ref{thm:rank}. To test the proposed formula we need its derivative in $\alpha$ close to zero.
+
+For $0<\alpha<1/2$, \eqref{eq:root} at $s=0$ gives the familiar constrained Gaussian density
+\begin{equation}\label{eq:tau}
+ \frac1{2\pi}\sqrt{4-x^2-\tau/x}
+ \quad\text{on}\quad [a,0]\cup[b,c],
+ \qquad a<0<b<c ,
+\end{equation}
+where $a,b,c$ are the roots of $x^3-4x+\tau=0$. Indeed $\tau=-4M$ and positive mass decreases strictly from $1/2$ to $0$ as $\tau$ increases from zero to $16/(3\sqrt3)$, by the pointwise formula on the positive half-line. The other half of the parameter range is obtained by reflection. This also identifies the equilibrium entering the definitions in \cite{Amel} without an appeal to an asymptotic ansatz.
+
+Write $a=-2m_0$, $b=m_0-D_0$, $c=m_0+D_0$. Then $3m_0^2+D_0^2=4$ and $D_0\downarrow0$, $m_0\to m_*:=2/\sqrt3$ as $\alpha\downarrow0$. The substitution $x=m_0+D_0 z$ in the positive mass integral gives $\alpha\asymp D_0^2$. Differentiating the positive mass and second moment with respect to $\tau$ shows that $\ell'(\alpha)$ is the average of $x^2$ on $(b,c)$ with weight
+\[
+ \frac{dx}{\sqrt{x(x+2m_0)(c-x)(x-b)}} .
+\]
+The vanishing of the density at the endpoints leaves only integrable inverse square root singularities upon differentiation, as is also seen by the substitution above. After this substitution all first-order odd terms integrate to zero. Consequently
+\begin{equation}\label{eq:leighexp}
+ \ell'(\alpha)=4/3+O(\alpha),\qquad
+ \ell(\alpha)=4\alpha/3+O(\alpha^2).
+\end{equation}
+
+The derivative of $F_\alpha(0)$ in $\alpha$ equals the positive-side Euler constant for $2U-V_0$ minus the negative-side constant. Indeed the Euler inequalities and the negative definiteness of the logarithm bound the increase in energy from above by this difference times the mass transferred. Applying the same inequality at the other parameter and using continuity gives equality for the derivative. From \eqref{eq:root} the derivative of $2U-V_0$ on $(0,b)$ is the positive square root of $x^2-4+\tau/x$, with the sign fixed by the Cauchy transform near zero. Hence
+\[
+ -2\mathcal R'(\alpha)=
+ \int_0^{m_0-D_0}\!\sqrt{(m_0-x)^2-D_0^2}\sqrt{1+2m_0/x}\,dx .
+\]
+This expression is continuous in the open range. At $D_0=0$, $m_0=m_*$ it equals $2\log(2+\sqrt3)$ by $x=2m_*\sinh^2 z$. For fixed $m_0$ the loss from taking $D_0>0$ has order $D_0^2\log(1/D_0)$. Indeed with $y=m_0-x$,
+\[
+ \frac{D_0^2}{2y}\le y-\sqrt{y^2-D_0^2}\le\frac{D_0^2}{y}
+ \qquad(y\ge D_0).
+\]
+On $[D_0,m_0/2]$ the remaining weight is bounded above and below. On $[m_0/2,m_0]$ it is uniformly integrable, and the deleted strip $0<y<D_0$ costs $O(D_0^2)$. Changing $m_0$ to $m_*$ in the integral at $D_0=0$ costs $O(D_0^2)$ by scaling. Therefore
+\begin{equation}\label{eq:rex}
+ \mathcal R'(\alpha)=-\log(2+\sqrt3)+\Delta_\alpha,\qquad
+ c_1\alpha\log(1/\alpha)\le\Delta_\alpha\le c_2\alpha\log(1/\alpha)
+\end{equation}
+for small $\alpha$ and positive constants $c_1,c_2$.
+
+Along the actual curve, $p=p(\pi\alpha)\sim4\pi^2\alpha^2/15$ and $\alpha$ lies strictly inside the proposed interval. Differentiate \eqref{eq:fit} with $p$ held fixed, then evaluate at this pair. By \eqref{eq:leighexp} and \eqref{eq:rex} the result is
+\[
+ \frac89-4C\log(2+\sqrt3)+4C\Delta_\alpha+O(\alpha).
+\]
+If the constant term vanishes then $C>0$ and the positive logarithmic correction dominates the error. Otherwise the constant term itself determines the sign. In either case the actual curve fails the necessary stationarity condition for all sufficiently small $\alpha$.
+\end{proof}
+
+The preliminary variance estimate motivating \eqref{eq:fit} was explicitly presented as a fit \cite[lines 963--973]{Amel}. The shape of the limiting variance can be checked separately.
+
+\begin{corollary}\label{cor:varshape}
+For the conditional variance divided by $d$ at fixed rank fraction, put $v(\alpha)=F_\alpha''(0)$. Then
+\[
+ v(1/2)=8/\pi^2-1/2,\qquad
+ \lim_{\alpha\downarrow0}\frac{v(\alpha)}{2\alpha}
+ =\frac{8}{3\sqrt3}-\frac43.
+\]
+In particular $v(\alpha)$ is not proportional to $1-|2\alpha-1|$.
+\end{corollary}
+\begin{proof}
+The value at the center follows from equality of the covariances when the constrained and unrestricted measures agree. For small $\alpha$ let $g=x_+^2$ and choose a smooth, compactly supported $w$ identically one near the shrinking positive interval and identically zero near the negative one, with $w(0)=0$. On the positive interval
+\[
+ (\mathcal T w)'(x)=1+2\int_{y<0}(x-y)^{-2}\,d\mu_{0,\alpha}(y)\longrightarrow \sqrt3
+\]
+uniformly. Indeed by \eqref{eq:tau} the limiting negative-side transform for $z>0$ is
+$G_-(z)=(z-(z-m_*)\sqrt{1+2m_*/z})/2$,
+and $1-2G_-'(m_*)=\sqrt3$. On the negative interval $(\mathcal T w)'=O(\alpha)$ by separation. It follows that
+\[
+ \|g'-(2m_*/\sqrt3)(\mathcal T w)'\|_{L^2(\mu_{0,\alpha})}
+ =o(\sqrt\alpha).
+\]
+The limiting Poincaré estimate has constant $1/\gamma$ independently of $\alpha$, and $\|g'\|_{L^2}=O(\sqrt\alpha)$. By \eqref{eq:solve},
+\[
+ \gamma\mathcal V_{0,\alpha}(g,g)
+ =\frac{2m_*}{\sqrt3}\int w g'\,d\mu_{0,\alpha}+o(\alpha)
+ =\frac{16}{3\sqrt3}\alpha+o(\alpha).
+\]
+Subtract $2\ell(\alpha)$ as in \eqref{eq:fixedvar} to obtain the stated limit.
+\end{proof}
+
+
+
+\section{A fixed number of constraints}\label{sec:fixedm}
+The formula for $j/d\to0$ in Theorem~\ref{thm:pressure} loses a polynomial scale. In fact each additional fixed constraint increases the leading power of $n$ by $3/2$. All ranks allowed by the fixed constraint count have positive limiting conditional probabilities. This is a different regime from concentration at a single rank fraction.
+
+In this section we use the original Gaussian coordinates, before division by $\sqrt{\gamma n}$. For an integer $b\ge0$ set
+\[
+ Z_N[b]=\int_{(0,\infty)^N}e^{-|y|^2/2}|\Delta(y)|^\beta
+                  \prod_{i=1}^N y_i^b\,dy,\qquad Z_0[b]=1 .
+\]
+Brackets distinguish these half-line integrals from the tilted integrals $Z_n(s)$. Write $\E_{N,b}$ for expectation under the normalized density. Set
+\[
+ \sigma=\frac{4\sqrt\gamma}{3\sqrt3}.
+\]
+
+\begin{theorem}\label{thm:fixedm}
+For each fixed $m\ge1$ and every $l\ge1$ with $d_l\le m$ there is an explicit constant $c_{m,l}>0$, depending also on $\beta$, such that
+\begin{equation}\label{eq:mconst}
+ \Phi_{m,l}\sim c_{m,l}\,n^{3m/2}v_0,\qquad
+ v_m\sim n^{3m/2}v_0\sum_{d_l\le m,\ l\ge1}c_{m,l}.
+\end{equation}
+For example $v_1/v_0\sim \sqrt{\pi/2}\,\sigma n^{3/2}$ and $v_2/v_0\sim\sigma^2 n^3$.
+Given $\mathcal O_m$, the law of the rank and the list of positive eigenvalues of $X/|X|$ converges in total variation on the disjoint union of the ordered positive unit spheres of the possible ranks. The limiting rank probabilities are proportional to $c_{m,l}$. Formulas \eqref{eq:edgepoly} and \eqref{eq:edgelaw} give the constants and the conditional eigenvalue laws.
+\end{theorem}
+
+We first compute a set of inverse moments at the lower endpoint. For a list $\lambda=(\lambda_1,\ldots,\lambda_k)$ of positive integers let
+\[
+ S_\lambda(y)=\sum_{i_1,\ldots,i_k\text{ distinct}}
+                      y_{i_1}^{-\lambda_1}\cdots y_{i_k}^{-\lambda_k},
+ \qquad S_\varnothing=1,\qquad |\lambda|=\sum_j\lambda_j .
+\]
+Indices are ordered even if parts coincide. We may permute the parts without changing the sum.
+
+\begin{lemma}\label{lem:inverse}
+For fixed integer $b\ge1$ and $\max\lambda_i\le b$,
+\[
+ N^{-3|\lambda|/2}\E_{N,b}S_\lambda\longrightarrow C_b(\lambda)>0 .
+\]
+The following triangular recurrence determines all the constants. Set $C_b(\varnothing)=1$. For $\lambda=(a,\lambda_2,\ldots,\lambda_k)$ with largest part $a$ of multiplicity $h$, let $u$ run over the list $0,\lambda_2,\ldots,\lambda_k$, with repetitions. Let $\lambda[u,p]$ replace the distinguished $a$ and the indicated $u$ by $p,a+u-p$, adjoining the zero first when $u=0$. Then
+\begin{align}
+ (b-a+1+\gamma(h-1))C_b(\lambda)
+  ={}&\mathbf1_{\{a=1\}}\sigma C_b(\lambda_2,\ldots,\lambda_k)
+   +\gamma\sum_{u\le a-2}\ \sum_{p=u+1}^{a-1} C_b(\lambda[u,p]).
+ \label{eq:rec}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+All the moments are finite since no exponent exceeds $b$. Write $T=\sum_i y_i$. We use
+\begin{equation}\label{eq:trace}
+ N^{-3/2}\E_{N,b} T\longrightarrow \sigma .
+\end{equation}
+At $b=0$ the scaled empirical law is $\mu_{0,1}$ by Lemma~\ref{lem:laplace}. The density is
+\[
+ \frac{x+m_*}{2\pi}\sqrt{\frac{2m_*-x}{x}},\quad
+ 0<x<2m_*,\qquad m_*=\frac2{\sqrt3},
+\]
+by reflection of the limiting law in \eqref{eq:tau}, or by letting $s\to-\infty$ in \eqref{eq:mu} and reflecting. Its mean is $4/(3\sqrt3)$. The same empirical limit holds for fixed $b$ since in scaled coordinates the extra weight is $\prod x_i^b$ up to a constant. For the upper bound in Lemma~\ref{lem:laplace} this weight is absorbed in the residual Gaussian integral of order $C_b^N$. On the compact trial supports away from zero its logarithm is $O(N)$. Radial integration gives $\E_{N,b}|y|^2=d_N+bN$, proving the required uniform integrability.
+
+For every such $\lambda$, positive association on the ordered positive chamber gives
+\begin{equation}\label{eq:squeeze}
+ \E_{N,0} T\ \le\
+ \frac{\E_{N,b}(T S_\lambda)}{\E_{N,b} S_\lambda}
+ \ \le\ \E_{N,b} T .
+\end{equation}
+The upper inequality uses that $S_\lambda$ is decreasing. The lower one follows since each term of $(\prod y_i^b) S_\lambda$ is increasing in the weak sense.
+
+In the sum for $S_\lambda$, integrate by parts in $y_{i_1}$ with multiplier $y_{i_1}^{1-a}\prod_{j=2}^k y_{i_j}^{-\lambda_j}$. The density times the multiplier vanishes at zero. After summing, the exact equation is
+\begin{align*}
+ (b-a+1+\gamma(h-1))\E_{N,b} S_\lambda
+ =\E_{N,b} D_\lambda+\gamma\sum_{u\le a-2}
+                    \sum_{p=u+1}^{a-1}\E_{N,b} S_{\lambda[u,p]},
+\end{align*}
+where $D_\lambda$ is the same distinct-index sum with the first exponent $a$ changed to $a-2$, allowing nonpositive exponents. For the pair contributions average with the sum obtained by swapping the first index and the index of exponent $u$. The divided difference
+\[
+ \frac{x^{1-a}y^{-u}-y^{1-a}x^{-u}}{x-y}
+\]
+is $x^{-a}y^{-a}$ when $u=a$, zero when $u=a-1$, and $-\sum_{p=u+1}^{a-1}x^{-p}y^{-(a+u-p)}$ otherwise. One extra zero part suffices to index all unmarked choices. The integration is legitimate also at collisions since $|\Delta|^\beta$ is locally Lipschitz and the remaining powers after multiplication are nonnegative.
+
+If $a\ge3$ the term $D_\lambda$ lowers the total degree by two. For $a=2$ it is $(N-k+1)S_{(\lambda_2,\ldots,\lambda_k)}$. Both give zero in the stated normalization by induction. For $a=1$ we have
+\[
+ D_\lambda=T S_{(1^{k-1})}-(k-1)(N-k+2)S_{(1^{k-2})},
+\]
+omitting the second term for $k=1$. Equations \eqref{eq:trace} and \eqref{eq:squeeze} give the first term of \eqref{eq:rec}. At unchanged total degree every split decreases the number of largest parts or decreases the largest part. Induction proves the recurrence and the limit. The coefficient on the left is positive, and for $a\ge2$ at least the zero-part split occurs. All constants are positive.
+\end{proof}
+
+The same calculation with a nonvanishing boundary term determines the cost of adding a positive eigenvalue. Define $L_0=\sigma$ and for $b\ge1$ put
+\[
+ L_b=\gamma\sum_{p=1}^b C_b(p,b+1-p).
+\]
+Integration of the sum of the coordinate derivatives with multiplier $y_i^{-b}$ gives
+\begin{equation}\label{eq:flux}
+ N\frac{Z_{N-1}[b+\beta]}{Z_N[b]}
+   =\E_{N,b}\sum_i y_i^{1-b}
+      +\gamma\sum_{p=1}^b \E_{N,b} S_{(p,b+1-p)}
+   \ \sim\ L_b\,N^{3(b+1)/2}.
+\end{equation}
+Indeed at $y_i=0$ the differences from the remaining $N-1$ variables supply the factor $\prod_{j\ne i} y_j^\beta$. The derivative of the multiplier cancels that of $y_i^b$. The first term is the whole expression at $b=0$ and of lower order for $b\ge1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedm}]
+For $x\in(0,\infty)^l$ write $e_p(x)$ for the coefficient of $z^p$ in $\prod_{i=1}^l(1+zx_i)^\beta$. Let $b=\beta l$. For $k\ge0$ put
+\begin{equation}\label{eq:edgepoly}
+ P_{l,k}(x)=
+ \sum_{q=0}^k\frac1{q!}
+ \sum_{\substack{1\le p_1,\ldots,p_q\le b\\ p_1+\cdots+p_q=k}}
+ C_b(p_1,\ldots,p_q)\prod_{i=1}^q e_{p_i}(x),
+\end{equation}
+with the empty contribution one when $k=0$. For $N=n-l$ replace $C_b(\lambda)$ in this polynomial by $\E_{N,b} S_\lambda$ and denote the result by $P_{l,k,N}$. It is precisely the expected coefficient of $z^k$ in
+$\prod_{i=1}^l\prod_{j=1}^N(1+z x_i/y_j)^\beta$.
+Thus from the sign expansion,
+\[
+ \frac{\Phi_{d_l+k,l}}{v_0}
+ =\binom nl\frac{Z_l[0]Z_{n-l}[\beta l]}{Z_n[0]}
+                   \E_{l,0}P_{l,k,N}(x).
+\]
+Telescoping \eqref{eq:flux} at $b=\beta i$, $0\le i<l$, gives the scale $n^{3d_l/2}$ in the prefactor, because $\sum_{i<l}(1+\beta i)=d_l$. Lemma~\ref{lem:inverse} gives coefficientwise convergence $n^{-3k/2}P_{l,k,N}\to P_{l,k}$. This is also $L^1$ convergence for the fixed $l$ Gaussian law. Consequently for $k=m-d_l$,
+\begin{equation}\label{eq:edgelaw}
+ c_{m,l}=\frac{Z_l[0]}{l!}\Big(\prod_{i=0}^{l-1}L_{\beta i}\Big)
+                    \E_{l,0} P_{l,k},\qquad
+ d\mathbb Q_{m,l}(x)=\frac{P_{l,k}(x)}{\E_{l,0}P_{l,k}}\,d\PP_{l,0}^{+}(x),
+\end{equation}
+where $\PP_{l,0}^{+}$ is the probability law defining $\E_{l,0}$. Given rank $l$, the limiting positive eigenvalues are $x/|x|$ in order for $x\sim\mathbb Q_{m,l}$. Indeed the finite law is the same pushforward with $P_{l,k,N}$, by Proposition~\ref{prop:coupling}. The $L^1$ convergence survives normalization since the limiting integral is positive. Pushforward contracts total variation and the finite set of ranks stabilizes by \eqref{eq:pataki}. For $m=1,2$ only $l=1$ occurs, with $P_{1,0}=1$ and $P_{1,1}=\sigma x_1$. This gives the two stated examples.
+\end{proof}
+
+
+
+\section{An explicit relative equivalent at the Pataki boundaries}\label{sec:wall}
+At exact equality in either Pataki bound the mixed determinant factors into two one-sided integrals. We now evaluate these to relative error $o(1)$ with no matrix integral left in the leading term. We allow the power of the determinant weight to vary on the full range from zero to arbitrarily large multiples of the matrix size.
+
+Let $\mathcal M_n=(2\pi)^{n/2}\prod_{j=1}^n\Gamma(1+\gamma j)/\Gamma(1+\gamma)$, where the denominator is taken in every factor. This is the full Gaussian Mehta integral \cite[eq.~(43)]{AB}. For $0\le l\le n$,
+\begin{equation}\label{eq:walledges}
+ \Phi_{d_l,l}=\binom nl\frac{Z_l[0]Z_{n-l}[\beta l]}{\mathcal M_n},
+ \qquad
+ \Phi_{d-d_{n-l},l}=\Phi_{d_{n-l},n-l},\qquad
+ v_0=Z_n[0]/\mathcal M_n .
+\end{equation}
+The result below also supplies the missing absolute normalization for Theorem~\ref{thm:fixedm}. If the first factor $Z_l[0]$ has fixed size, it is an elementary constant obtained by the finite moment procedure of Section~\ref{sec:marks} on the positive half-line. We give the formula with one real integral over a parameter and moments of an explicit one-dimensional density.
+
+For the unweighted Gaussian wall, Borot, Eynard, Majumdar and Nadal \cite[Section~4]{BEMN} computed the three nonvanishing orders with their inverse temperature parameter equal to $\gamma$. Bouali \cite[Theorem~5.1 and Proposition~6.1]{Bou} treats the equilibrium and leading rate in the presence of a determinant power. Deaño and Simm \cite{DS} used an interpolation from Laguerre weights for the generalized unitary ensemble with a fixed power. The method here also starts at a Laguerre integral. It uses one negative spectral point to extract the successive coefficients of the mean trace and a second integration by parts to extract the required covariance. The estimates stay uniform when the left endpoint approaches zero and also when the support shrinks to a point.
+
+\subsection{Parameters and formula}
+For $N\ge1$ and $b\ge0$ let
+\[
+ L=N+b/\gamma,\qquad \eta=N/L,\qquad q=1-\eta,\qquad
+ \delta=\gamma^{-1}-1 .
+\]
+The determinant exponent $b$ in this section can be any nonnegative real number. For $0\le t\le1$ write $u=1-t$ and consider the potential
+\[
+ W_t(x)=u x+\tfrac12 t x^2-q\log x,\qquad x>0 .
+\]
+Let $c,w,A$ solve
+\begin{equation}\label{eq:wallparams}
+ A=u+t c,\qquad A\sqrt{c^2-w^2}=q,\qquad
+ A c+t w^2/2=1+\eta,\qquad c\ge w>0 .
+\end{equation}
+These equations determine a unique triple. For $c$ starting at the solution of $(u+t c)c=q$, the expression $A c+t(c^2-q^2/A^2)/2$ increases strictly from $q$ to infinity. When $q=u=0$ the term $q^2/A^2$ is taken as zero. The parameters $c,A$ are bounded above and bounded away from zero. Define the probability measure
+\begin{equation}\label{eq:wallmu}
+ d\nu(x)=\frac{t+A/x}{2\pi\eta}\sqrt{w^2-(x-c)^2}\,
+             \mathbf1_{[c-w,c+w]}(x)\,dx,\qquad m=\int x\,d\nu(x).
+\end{equation}
+At $\eta=0$ its continuous extension is the unit mass at one.
+
+For $y>0$ use the functions
+\[
+ r_y(x)=(1+yx)^{-1},\quad
+ g(y)=\int r_y\,d\nu,\quad h(y)=\int r_y^2\,d\nu,\quad
+ K(y)=2\eta y g(y)+q y+u-t/y .
+\]
+All the expressions that follow are evaluated at $y=t/A$ for $t>0$, after the indicated differentiations in $y$:
+\begin{equation}\label{eq:coeff}
+ \begin{aligned}
+ D_0&=-\frac{\eta\delta (yh)'}{K'},&
+ D_1&=-\frac{\eta\delta (yh)''+K''D_0}{2K'},&
+ V_0&=\frac{\eta y}{\gamma K'}\int x r_y^4\,d\nu,\\
+ B_0&=\left(1+\frac{u}{2t}\right)m-\frac1{2t},&
+ B_1&=\delta\left[\left(1+\frac{u}{2t}\right)\frac hA-\frac1{2t}\right].
+ \end{aligned}
+\end{equation}
+Put
+\[
+ B_2=\frac{1+u/(2t)}{A}
+   \left(D_0^2+V_0+\delta(D_0+yD_1)\right).
+\]
+The Laguerre normalization is
+\[
+ \mathcal S_N[b]=(\gamma L)^{-N(1+b)-\gamma N(N-1)}
+ \prod_{j=0}^{N-1}
+ \frac{\Gamma(1+(j+1)\gamma)\Gamma(1+b+j\gamma)}
+      {\Gamma(1+\gamma)}.
+\]
+The functions $B_0,B_1,B_2$ are algebraic in the parameters. In fact the transform below gives
+\[
+ m=\frac{(A+tc)w^2}{4\eta},\quad
+ K(y)=(A-t/y)\sqrt{(1+cy)^2-w^2 y^2},\quad
+ 2\eta h=K'-q-t/y^2,
+\]
+and $\int x r_y^4\,d\nu=-h'/2-yh''/6$. The integrands $B_i$ have at most removable singularities at $t=0$.
+
+\begin{theorem}\label{thm:wall}
+Along every sequence with $N\ge1$, $b\ge0$ and $L=N+b/\gamma\to\infty$,
+\begin{equation}\label{eq:fullexp}
+ Z_N[b]=(1+o(1))(\gamma L)^{(d_N+bN)/2}\mathcal S_N[b]
+   \exp\left(\gamma\int_0^1
+     \big(NL B_0+N B_1+B_2\big)\,dt\right).
+\end{equation}
+In the same limit
+\begin{equation}\label{eq:trstrong}
+ \E_{N,b}\sum_i y_i
+   =N\sqrt{\gamma L}\left(m\big|_{t=1}+O(L^{-1})\right).
+\end{equation}
+\end{theorem}
+
+\subsection{The interpolating integral}
+Let $\mathcal Z(t)$ be the integral over $(0,\infty)^N$ of
+$e^{-\gamma L\sum W_t(x_i)}|\Delta(x)|^\beta$.
+The Laguerre form of Selberg's integral \cite{FW} gives $\mathcal Z(0)=\mathcal S_N[b]$, and rescaling yields $Z_N[b]=(\gamma L)^{(d_N+bN)/2}\mathcal Z(1)$. Write $\widehat\nu=N^{-1}\sum_i\delta_{x_i}$, $\bar\nu=\E\widehat\nu$ and $m_N=\int x\,d\bar\nu$. In what follows integrals of test functions against a measure are also denoted by applying the measure to the function. A dilation gives
+\begin{equation}\label{eq:walldil}
+ u m_N+t\bar\nu(x^2)=1+\eta\delta/N.
+\end{equation}
+Since $\partial_t W_t=-x+x^2/2$, for $t>0$ we have
+\begin{equation}\label{eq:wallfree}
+ \frac{d}{dt}\log\mathcal Z(t)=
+ \gamma NL\left[\left(1+\frac{u}{2t}\right)m_N-\frac{1+\eta\delta/N}{2t}\right].
+\end{equation}
+To compute the bounded term in the exponent we must determine $m_N$ through its second correction. We record the uniform facts needed to do so.
+
+\begin{lemma}\label{lem:walllimits}
+All fixed positive integer moments of $\bar\nu$ are uniformly bounded over these parameters. If $L\to\infty$, then $\bar\nu$ and $\nu$ have the same weak limits along any converging sequence $(t,\eta)\to(t_0,\eta_0)$, including the endpoints. For every fixed power growth bound on the derivative of a test $f$ there is a constant such that
+\begin{equation}\label{eq:wallpoin}
+ \Var(\widehat\nu(f))\le C\eta/N^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integration by parts for a field $v$ vanishing at zero gives
+\begin{equation}\label{eq:wallscore}
+ \bar\nu(W_t'v)=\eta\,\E(\widehat\nu\otimes\widehat\nu)(D_v)
+                    +\frac{\eta\delta}{N}\bar\nu(v').
+\end{equation}
+For $v=x^k$, $k\ge1$, use the divided difference of a power and
+$x^i y^{k-1-i}\le x^{k-1}+y^{k-1}$. The result bounds
+$u\bar\nu(x^k)+t\bar\nu(x^{k+1})$ by a constant depending only on $k,\beta$ times $\bar\nu(x^{k-1})$. For $x\ge1$ the quantity $u x^k+t x^{k+1}$ is at least $x^k$, proving the moment assertion by induction.
+
+When $t\ge1/2$ the ordered chamber Poincaré inequality applies with curvature at least $\gamma L/2$. When $t<1/2$ change coordinates to $x_i=z_i^2$, $z_i>0$. The one-body part of the negative log density is
+\[
+ \gamma L(u z_i^2+t z_i^4/2)-(2b+1)\log z_i .
+\]
+Both $-\log(z_j-z_i)$ and $-\log(z_j+z_i)$ are convex on the ordered chamber. The curvature is at least $\gamma L$ there. The chain rule and the moment bounds prove \eqref{eq:wallpoin} in both cases.
+
+For $\eta_0>0$ the energy argument of Lemma~\ref{lem:laplace} applies on the positive half-line to potential $W_t/\eta$. The growth at infinity is at least linear uniformly along the sequence. At zero the logarithmic penalty is nonnegative on $(0,1]$ and may be dropped for the upper bound if $q\to0$. Otherwise it tends to infinity uniformly as $x\downarrow0$. Trial measures for the lower bound have support away from zero. The maximizing law is \eqref{eq:wallmu} since its Cauchy transform is
+\[
+ G(z)=\frac{u+t z-q/z-(t+A/z)\sqrt{(z-c)^2-w^2}}{2\eta},
+\]
+with the square root asymptotic to $z$. Indeed the parameter equations remove the pole at zero for $q>0$ and give $G(z)\sim1/z$ at infinity. For $q=0$ the singularity at zero is of order $|z|^{-1/2}$. The jump yields the stated density by Cauchy's integral formula, and the sign of the square root outside the support gives the Euler inequality for the potential $W_t/\eta$. This proves the desired convergence. When $\eta\to0$ both endpoints tend to one. Using $v=x(x-1)$ in \eqref{eq:wallscore} gives
+\[
+ \bar\nu((x-1)^2(1+t x))=
+ \eta\left(m_N+\frac{\delta}{N}(2m_N-1)\right),
+\]
+which tends to zero. This treats even bounded $N$ with $L\to\infty$.
+\end{proof}
+
+
+\subsection{A scalar loop equation at its double point}
+We give the second-order calculation. For fixed $t>0$ write
+$g_N(y)=\bar\nu(r_y)$, $h_N=g_N+yg_N'$, $e=g_N-g$ and $U_N=\Var(\widehat\nu(r_y))$. In \eqref{eq:wallscore} choose $v=xr_y$. Its divided difference is $r_y(x)r_y(x')$, and its derivative is $r_y^2$. Subtract the corresponding equilibrium identity, which follows by the same displacement in the energy. We obtain
+\begin{equation}\label{eq:wallloop}
+ t(m_N-m)=K(y)e(y)+\eta y\left(e(y)^2+U_N(y)+\frac{\delta}N h_N(y)\right).
+\end{equation}
+The special choice $y=t/A$ makes $K(y)=0$ by the Cauchy transform formula at $z=-1/y$. At this point
+\[
+ K'=2\eta h+q+t/y^2\ge c_1/y,\qquad |K''|\le C/y^2
+\]
+for constants independent of the parameters. This is the zero of the linearized equation at the double root of the discriminant. It permits extraction of the mean from the variance and a short list of scalar derivatives.
+
+We make the error bounds explicit. Below $y=t/A$ after any differentiation. All fixed derivatives in $y$ of $g_N$ are bounded by the moment estimates and approach those of $g$ as $L\to\infty$, uniformly by the sequential statement of Lemma~\ref{lem:walllimits}. The variance estimate applied to $r_y-1=-yxr_y$ and its first two derivatives gives
+\[
+ |U_N|\le C\eta y^2/N^2,\qquad
+ |U_N'|\le C\eta y/N^2,\qquad
+ |U_N''|\le C\eta/N^2 .
+\]
+Differentiating \eqref{eq:wallloop} once and twice gives
+\begin{align*}
+ 0={}&K'e+\eta\left[e^2+2yee'+(yU_N)'
+                      +\frac{\delta}N(yh_N)'\right],\\
+ 0={}&2K'e'+K''e+
+ \eta\left[4ee'+2y(e')^2+2yee''+(yU_N)''
+                         +\frac{\delta}N(yh_N)''\right].
+\end{align*}
+Since $e,e',e''\to0$ uniformly, the terms multiplying $e$ beyond $K'$ in the first equation may be absorbed. This gives $e=O(\eta y/N)$. Applying the second with the bound on $K''$ gives $e'=O(\eta/N)$. Substitution back gives
+\begin{equation}\label{eq:deltas}
+ Ne=D_0+o(1),\qquad Ne'=D_1+o(1)
+\end{equation}
+along every sequence with $t$ bounded away from zero and $L\to\infty$.
+
+We next claim
+\begin{equation}\label{eq:wallV}
+ N^2 U_N=V_0+o(1)
+\end{equation}
+on the same sequences. When $\eta\to0$ both terms tend to zero by \eqref{eq:wallpoin}. Otherwise pass to a subsequence with $\eta$ bounded below. Let $L_N(f)=N(\widehat\nu(f)-\bar\nu(f))$. The centered score $S_v$ for a displacement $v$ satisfies $\E S_v H=\E\sum_i v(x_i)\partial_i H$. Linearization as in \eqref{eq:score} gives
+\[
+ \frac{S_v}{\gamma L}=L_N\left(W_t'v-2\eta\int D_v(\cdot,x')\,d\bar\nu(x')\right)
+                 +o_{L^2}(1)
+\]
+for $v=xr_y^2=\partial_y(yxr_y)$. Indeed the divided difference is the derivative of $y r_y(x)r_y(x')$, a finite sum of products, and the centered sums of the factors have bounded fourth moments by applying the chamber inequality to their squares. Here the derivatives of the factors in both $x$ and the square root coordinate are bounded uniformly for $t$ bounded away from zero. The remaining diagonal term has bounded variance before its factor $1/L$.
+
+For the field $y x r_y$ the function inside $L_N$ is, up to a constant in $x$,
+\[
+ t x-(2\eta y g_N+q y+u-t/y)r_y(x).
+\]
+Differentiate in $y$ with the law fixed. The resulting centered sum for $v=xr_y^2$ is $-K'L_N(r_y)+o_{L^2}(1)$ by $K=0$ and the preceding bounds. Pairing the score with $L_N(r_y)$ gives
+\[
+ -K'N^2 U_N=-\frac{\eta y}{\gamma}\bar\nu(xr_y^4)+o(1),
+\]
+which proves \eqref{eq:wallV}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wall}]
+At the chosen value of $y$ the loop equation is exactly
+\[
+ m_N=m+\frac{\eta\delta}{AN}h
+ +\frac{\eta}{AN^2}\left[(Ne)^2+N^2U_N+\delta N(e+ye')\right].
+\]
+Inserting this in \eqref{eq:wallfree} gives the three terms of \eqref{eq:fullexp} by \eqref{eq:deltas} and \eqref{eq:wallV}. For integration to $t=0$, both the exact square bracket and its approximation are $O(y)$ uniformly, since $D_0=O(y)$, $D_1=O(1)$ and $V_0=O(y^2)$. This cancels the possible singularity of $1/t$. The first two integrands are bounded there as well, by the equilibrium dilation $u m+t\nu(x^2)=1$, $A=1+O(t)$ and $h=1+O(t)$. The parameter equations or the Cauchy transform give continuous extensions at zero for fixed $\eta>0$. Dominated convergence now yields $o(1)$ error in the logarithm. The same identity at $t=1$ yields \eqref{eq:trstrong}.
+\end{proof}
+
+
+
+\section{Relative asymptotics away from the meeting of the intervals}\label{sec:separated}
+We distinguish the general existence of fixed-filling expansions from the normalization and the coefficient estimates below. The regular multi-cut expansions of \cite{BG} concern fixed filling fractions for analytic data on separated neighborhoods. At positive $h$ away from the transition the two pieces here can be studied in those coordinates after confinement. More general analytic interactions are treated by Borot, Guionnet and Kozlowski \cite[Section~7]{BGK}. In particular, when the intervals stay separated the logarithm of the ratio $(y+h x)/(y+x)$ is analytic even at $h=0$, so there is overlap with the scope of these methods. Our purpose is to supply a direct normalization at the collapsed endpoint, with uniform error estimates for the coefficients. For individual curvature measures the saddle can also run all the way to $h=0$, where one of the intervals in the signed coordinates collapses. We rescale it before integrating the free energy and prove a uniform expansion down to this endpoint.
+
+We now remove the finite partition function in \eqref{eq:equivfixed} whenever the limiting intervals are separated. The same formula will cover every sequence approaching either Pataki boundary with a rank fraction bounded away from zero and one. We first state the result and specify the three coefficient functions, then prove the estimates for the two coupled spectra.
+
+Write $\alpha=l/n$ and let $h_*(\alpha)$ be the value of $e^s$ in \eqref{eq:angle} at $\theta=\pi\alpha$. Define
+\begin{equation}\label{eq:polyedge}
+ U_{n,l}(h)=\sum_{k=0}^{\beta l(n-l)}\Phi_{d_l+k,l}h^k,\qquad
+ \mathcal D=\{(\alpha,h):0<\alpha<1,\ 0\le h<h_*(\alpha)\}.
+\end{equation}
+The upper side of the transition is covered by reflection, since $h_*(1-\alpha)=1/h_*(\alpha)$. We shall construct continuous functions $a_0,a_1,a_2$ on $\mathcal D$, independent of $n$, and write
+\begin{equation}\label{eq:expB}
+ B_n(\alpha,h)=\beta\int_0^h
+     \big(n^2a_0(\alpha,z)+n a_1(\alpha,z)+a_2(\alpha,z)\big)\,dz .
+\end{equation}
+
+\begin{theorem}\label{thm:separated}
+Uniformly on compact subsets of $\mathcal D$,
+\begin{equation}\label{eq:Zexpand}
+ U_{n,l}(h)=(1+o(1))\,\Phi_{d_l,l}\exp B_n(\alpha,h).
+\end{equation}
+The factor $\Phi_{d_l,l}$ has the explicit equivalent \eqref{eq:walledges}--\eqref{eq:fullexp}. Let $l/n\to\alpha_0\in(0,1)$ and $j/d\to p\in[\alpha_0^2,2\alpha_0-\alpha_0^2]$ along feasible pairs. Put $p_*=p(\pi\alpha_0)$, using the function of \eqref{eq:angle}. If $p<p_*$ and $k=j-d_l>0$, select the smallest positive solution $h_n$ of
+\begin{equation}\label{eq:esaddle}
+ \beta h_n\big(n^2 a_0(\alpha,h_n)+n a_1(\alpha,h_n)\big)=k
+\end{equation}
+in $\mathcal D$. It exists for all sufficiently large $n$. Then
+\begin{align}
+ \Phi_{j,l}
+ &=(1+o(1))\,\Phi_{d_l,l}
+       \exp B_n(\alpha,h_n)\ h_n^{-k}\,T_n,\label{eq:edgeall}\\
+ T_n&=
+ \begin{cases}
+ (2\pi d F_\alpha''(\log h_n))^{-1/2},& \alpha_0^2<p<p_*,\\
+ e^{-k}k^k/k!,&p=\alpha_0^2 .
+ \end{cases}\nonumber
+\end{align}
+If $p>p_*$ apply the same conclusion to $(d-j,n-l)$. At $p=p_*$ the finite saddle point equivalent \eqref{eq:equivfixed} still holds.
+\end{theorem}
+
+Thus the second line for $T_n$ includes orders of $k$ from one up to any $o(n^2)$, with no interpolation between a fixed integer and a growing integer required. The factor $T_n$ itself is the Poisson mass at its mean in this boundary regime. The other factors retain the dependence of the free energy on $h_n$.
+
+\subsection{The unscaled positive side and the two supports}
+Use coordinates $x_1,\ldots,x_l>0$ and $y_1,\ldots,y_{n-l}>0$. Up to a constant independent of $h$, the polynomial $U_{n,l}(h)$ is the integral of
+\begin{equation}\label{eq:two}
+ e^{-\gamma n(|x|^2+|y|^2)/2}
+ |\Delta(x)\Delta(y)|^\beta
+ \prod_{i,j}(y_j+h x_i)^\beta .
+\end{equation}
+Write $\widehat\nu_1=n^{-1}\sum_i\delta_{x_i}$ and $\widehat\nu_2=n^{-1}\sum_j\delta_{y_j}$. Their masses are $\alpha_1=\alpha$ and $\alpha_2=1-\alpha$. Denote by $(\nu_1,\nu_2)$ the maximizing pair in \eqref{eq:Hpair}, with $s=\log h$ and the limiting functional there when $h=0$. For positive $h$ the measure of $hx$ on the first side together with that of $-y$ on the second side is $\mu_{s,\alpha}$.
+
+In $\mathcal D$ the two supports have the form
+\[
+ I_1=[0,b_1],\qquad I_2=[a_*,b_2],\qquad a_*>0.
+\]
+For $h=0$ this follows from the independent equilibria of Section~\ref{sec:wall}, rescaled to the common $n$ normalization. Explicitly, multiply the laws in \eqref{eq:wallmu} at $t=1$ by the respective masses, and dilate them by $\sqrt\alpha$ and $\sqrt{1+\alpha}$ using $\eta=1$ and $\eta=(1-\alpha)/(1+\alpha)$ respectively. For positive $h$ use Lemma~\ref{lem:support}. The quantity $M$ there equals
+$h^{-1}\int x\,d\nu_1-\int y\,d\nu_2$.
+It is positive near $h=0$ and can vanish only at $h=h_*(\alpha)$ by Proposition~\ref{prop:equilibrium}. Continuity follows from the energy argument, as detailed next. The first density is of inverse square root order at zero. All three other endpoints have square root decay of exact order. Indeed the analytic radicand in \eqref{eq:root} changes sign at each such endpoint, and on the adjacent gap
+$G'(x)-c_i/2\le-c_i/2$.
+An odd order higher than one would force this derivative to tend to zero. At $h=0$ these statements follow directly from \eqref{eq:wallmu}.
+
+\begin{lemma}\label{lem:confine}
+The equilibria depend weakly continuously on $(\alpha,h)$ in $\mathcal D$. Given a point there, choose slightly larger intervals
+$J_1=[0,B_1]$, $J_2=[A_2,B_2]$ with $0<A_2<a_*$ and $B_i>b_i$.
+Throughout a sufficiently small parameter neighborhood, restricting \eqref{eq:two} to these intervals changes its integral by a relative $O(e^{-c n})$. On each of the three artificial faces the integral of the density divided by the restricted partition function is $O(e^{-c n})$ per labeled particle. The intervals can be taken arbitrarily close to the two supports.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:laplace} applies directly to \eqref{eq:two} with $h$ varying in a compact interval including zero. The mixed logarithm, with a fraction of the quadratic confinement assigned to both variables, is bounded above, tends uniformly to $-\infty$ at escape and is upper semicontinuous at $h=0$. Trial measures away from zero give the lower bound, also after multiplying the two measures by the factors needed to restore nearby masses. The maximizing pair is unique, at $h=0$ by separation and otherwise by the original signed problem. Consequently the empirical measures concentrate at speed $n^2$ in weak neighborhoods and the equilibrium is continuous. The energy bound controls second moments uniformly, by bounding the logarithms by a constant plus a small multiple of the quadratic confinement. In particular the first moments are continuous.
+
+For a single particle $z$ conditional on the others, bound the denominator of its conditional density from below by Jensen on $[1,2]$. For a same-side coordinate $w$,
+\[
+ \int_1^2\log|z-w|\,dz\ge\log(1+w)-C .
+\]
+A mixed factor is at least $h+w$ if $z$ is an $x$ variable and at least $1+h w$ if $z$ is a $y$ variable. For $z\ge1$ the corresponding upper bounds are these comparison factors times $1+z$, also for the same-side factors. The conditional density is therefore at most $\exp(Cn+\beta n\log(1+z)-\gamma n z^2/2)$. This removes large coordinates with exponentially small probability.
+
+On a fixed compact interval the limiting conditional log density divided by $\gamma n$, up to additive constants, is the Euler potential on the corresponding side. For example on the first side it is
+\[
+ -z^2/2+2\int\log|z-x|\,d\nu_1(x)+2\int\log(y+h z)\,d\nu_2(y).
+\]
+It is constant on the support and strictly smaller off it on the allowed half-line. The strict inequality follows from strict concavity on each complementary gap and the Euler inequality. At zero on the second side the inequality is strict as well. For $h>0$, on the second side its derivative is zero at $a_*$ and its second derivative is strictly negative on $(0,a_*)$, so its value at zero is smaller. For $h=0$ that value is $-\infty$.
+
+Here are details of the comparison with the finite conditional densities. Along any sequence of typical configurations of the remaining particles, with empirical measures tending weakly to the prescribed limits and bounded coordinates, truncate logarithms below for the upper bound and let the truncation level tend to infinity. This gives the upper limit bound at any converging sequence of proposed locations. For the lower bound on the normalizing integral apply Jensen on a closed interval strictly inside the limiting support. Averaging $\log|z-w|$ over this interval gives a continuous function of $w$. For an $x$ particle as $h\to0$ first divide each mixed factor by $y+h$, which is independent of $z$. Its logarithm then has a uniform upper bound for bounded $z$ and is bounded on the averaging interval. Any discontinuity in these comparisons at $h=y=0$ is harmless by removing a small neighborhood of $y=0$, of limiting mass zero. These estimates and compactness give an exponential bound outside the chosen larger intervals and at their artificial endpoints, uniformly when the remaining empirical measures are in tight enough weak neighborhoods. Atypical neighborhoods have probability $O(e^{-c n^2})$, since removing one particle affects bounded empirical averages by $O(1/n)$. To estimate a face integral, use the unrestricted conditional density before division by the restriction probability. The crude conditional density bound $e^{Cn}$ on bounded intervals from Jensen on $[1,2]$ suffices on the atypical set. Multiplying by the number of particles and dividing by the restriction probability proves the assertion.
+\end{proof}
+
+\subsection{Two Cauchy transforms and an invertible linearization}
+In a neighborhood from Lemma~\ref{lem:confine} use the restricted law, with expectation denoted by $\E$. The mixed logarithmic derivatives for the two groups are
+\[
+ k_1(x,y)=\frac h{y+h x},\qquad k_2(y,x)=\frac1{y+h x}.
+\]
+They are analytic in complex neighborhoods of the product of the two intervals, also at parameter $h=0$. Choose simple smooth positively oriented contours $\Gamma_i$ enclosing $J_i$, within these neighborhoods. Each interval and its contour can be chosen sufficiently close to its support at the reference parameter. We make this choice more precise below.
+
+Write $R_i(z)=\int (z-x)^{-1}\,d\nu_i(x)$ for the two Cauchy transforms, using the local variable $x$ on either interval. We identify an analytic test integral with
+\[
+ \nu_i(f)=\frac1{2\pi i}\oint_{\Gamma_i} f(z)R_i(z)\,dz.
+\]
+We also use this notation for a variation $r_i$ of $R_i$, analytic on the exterior of $\Gamma_i$, continuous up to the contour and $O(z^{-2})$ at infinity, so its total mass is zero. Norms of pairs are the maximum of the two uniform norms on the contours. For actual measures of the prescribed masses with transforms $G_i$ put
+\begin{equation}\label{eq:res}
+ \begin{aligned}
+ \mathcal P_i(G)(z)
+  &= z^2G_i(z)-\alpha_i z-G_i[x]-zG_i(z)^2
+       -2(G_i\otimes G_j)\big[v_z(x) k_i(x,y)\big],\\
+ v_z(x)&=\frac{x}{z-x},\qquad j\ne i,\qquad z\in\Gamma_i .
+ \end{aligned}
+\end{equation}
+Brackets denote the test integral, so $G_i[x]$ is the first moment. To extend the mixed term to arbitrary contour variations use
+\begin{align}
+ (G_i\otimes G_j)[v_z k_i]
+  ={}&zG_i(z)G_j[k_i(z,\cdot)]
+      +(G_i\otimes G_j)\left[\frac{x k_i(x,y)-z k_i(z,y)}{z-x}\right].
+ \label{eq:subtr}
+\end{align}
+The quotient has a removable singularity. All the multilinear operations on the right are continuous in the indicated norms.
+
+At the equilibrium $\mathcal P(R)=0$ by the displacement identity with $v_z$. In fact $D_{v_z}(x,x')=z/((z-x)(z-x'))$. Write
+\[
+ \mathcal P(R+r)=\mathcal L r+\mathcal Q(r,r)
+\]
+with $\mathcal Q$ the symmetric bilinear polarization of the quadratic part. We need the following estimate on the space of variations described above.
+\begin{lemma}\label{lem:stable}
+Contours and intervals can be chosen so that locally uniformly in the parameters
+\[
+ \|r\|\le C\|\mathcal L r\|.
+\]
+The same assertion holds for a finite number of nested choices of contours between the intervals and the outer contours.
+\end{lemma}
+\begin{proof}
+The multiplier of $r_i(z)$ in $\mathcal L_i$ is
+\[
+ A_i(z)=z^2-2zR_i(z)-2zR_j[k_i(z,\cdot)].
+\]
+All remaining operators are compact on contour traces. Indeed the integral kernels in \eqref{eq:subtr} after subtraction are analytic on a neighborhood of the closed domains, and integration against one contour variable gives equicontinuous functions on the other. Multiplication by the fixed function $R_i$ on its contour preserves compactness.
+
+In a neighborhood of each interval $A_i^2$ is analytic by the quadratic identity $\mathcal P_i(R)=0$ and \eqref{eq:subtr}. Its roots on the support are precisely the two simple endpoint roots. For the zero endpoint use the factor $z$ multiplying the inverse square root singularity of $R_1$. On the interior the two boundary values of $A_i$ are opposite and nonzero by the density and Euler relations. Thus the intervals and contours can be chosen so that the only zeros in their enclosed neighborhoods are these endpoint roots, and so that the multipliers have positive lower bounds in modulus on the contours.
+
+We show injectivity at the reference parameters. Suppose $\mathcal L r=0$. Rearranging the linearization by \eqref{eq:subtr} shows that
+\begin{equation}\label{eq:analyticprod}
+ A_i(z)\left(r_i(z)+r_j[k_i(z,\cdot)]\right)
+\end{equation}
+agrees on $\Gamma_i$ with a holomorphic function on a neighborhood of the closed contour domain. Indeed the term containing $R_i(z)r_j[k_i(z,\cdot)]$ is combined with $A_i r_i$ and all the remaining coefficients are analytic there. Equality extends to an exterior collar by continuation across a zero trace (or by Morera's theorem after extension by zero of the difference). This continues $r_i$ through the contour to the complement of the cut, with at most inverse square root singularities at its endpoints.
+
+For $h>0$ form the single signed-coordinate transform
+\[
+ T(z)=h^{-1}r_1(z/h)-r_2(-z).
+\]
+At $z=h x$ the bracket in \eqref{eq:analyticprod} for $i=1$ equals $h T(hx)$, and at $z=-y$ the bracket for $i=2$ equals $-T(-y)$. These identities follow by the exterior Cauchy formula on the opposite contour. Thus $T$ changes sign across both cuts $hI_1$ and $-I_2$. Multiplying by the square root with these four endpoints gives an entire function bounded at infinity. The constant so obtained is zero since the integral of $T$ around each cut vanishes by the zero masses, while the reciprocal square root has a nonzero period around each cut. The two summands defining $T$ then continue through their own cuts and vanish by decay. For $h=0$ the extra brackets in \eqref{eq:analyticprod} are zero, since $k_1=0$ and $k_2$ is constant in its second argument. The single-interval square root times $r_i$ is entire and vanishes at infinity.
+
+The bound follows from injectivity: a sequence of unit variations mapped to zero in the limit would have a convergent subsequence by compactness of the remaining operators and invertibility of the multiplier on the contours. Its limit would be a nonzero element of the kernel. Finally the coefficients vary continuously in the uniform operator norm by weak continuity of the measures and the fixed positive contour distances. The confinements of Lemma~\ref{lem:confine} ensure that nearby supports lie in the chosen intervals. This proves the local and nested versions.
+\end{proof}
+
+
+\subsection{The mean and covariance through constant order}
+Define the linear functional $\mathcal B_i(G)(z)=G_i[v_z']$ with $v_z'(x)=z/(z-x)^2$. It uses a slightly smaller contour for the integral. We describe the deterministic coefficients of the expansion by linear equations. Each unknown in one contour variable is an exterior variation as in Lemma~\ref{lem:stable}. For a bilinear contour expression such as $\mathcal Q$, write $\mathcal Q[C]$ for the contraction with a two-variable kernel $C$: replace each product $r_i(z)r_j(w)$ in $\mathcal Q(r,r)$ by $C_{ij}(z,w)$, also inside the contour integrals.
+
+Define $r^{(1)}$, $C$, $r^{(2)}$ successively by
+\begin{equation}\label{eq:recur}
+ \begin{aligned}
+ \mathcal L r^{(1)}&=\delta\mathcal B(R),\\
+ (\mathcal L C_{\cdot j}(\cdot,w))_i(z)
+    &=\frac{\mathbf1_{\{i=j\}}}{\gamma}
+             \int\frac{v_z(x)}{(w-x)^2}\,d\nu_i(x),\\
+ \mathcal L r^{(2)}&=\delta\mathcal B(r^{(1)})
+                  -\mathcal Q(r^{(1)},r^{(1)})-\mathcal Q[C].
+ \end{aligned}
+\end{equation}
+Here $\delta=\gamma^{-1}-1$ as in Section~\ref{sec:wall}. For $C$ the second variable $w$ runs over $\Gamma_j$. The next lemma proves existence as well as uniqueness, so the prescriptions do not involve any finite-size integral.
+
+\begin{lemma}\label{lem:corr}
+All three equations \eqref{eq:recur} have unique solutions, continuous locally in the parameters on the contours. Let $\widehat G_i$ be the transform of $\widehat\nu_i$ in the restricted ensemble and let $\bar G=\E\widehat G$. Locally uniformly on the contours,
+\begin{align}
+ \bar G &=R+n^{-1}r^{(1)}+n^{-2}r^{(2)}+o(n^{-2}),\label{eq:Rexp}\\
+ n^2\Cov(\widehat G_i(z),\widehat G_j(w))&=C_{ij}(z,w)+o(1).
+ \label{eq:Cexp}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the chamber ordered within each group, the Hessian of the negative log density is at least $\gamma n I$. The mixed terms are negative logarithms of positive affine functions. Thus the real and imaginary components of each centered transform have second moments $O(n^{-2})$ and fourth moments $O(n^{-4})$, by the same two applications of Poincaré's inequality as in Section~\ref{sec:fluct}. The bounds hold for each point uniformly on a fixed contour, also for transforms of differentiated kernels at positive distance from the intervals. Products inside contour integrals obey the same bounds by Hölder's inequality. No bound on the expectation of a random supremum is needed.
+
+The score on group $i$ for the field $v_z$ takes the form
+\[
+ \frac{S_{i,v_z}}{\gamma n^2}=\mathcal P_i(\widehat G)(z)-(\delta/n)\mathcal B_i(\widehat G)(z).
+\]
+The boundary error in the integrated identity is exponentially small by Lemma~\ref{lem:confine}. At zero the field vanishes. Pairing first with one, we obtain, for $e=\bar G-R$ and $\xi=\widehat G-\bar G$,
+\begin{equation}\label{eq:meanloop}
+ \mathcal L e+\mathcal Q(e,e)+\E\mathcal Q(\xi,\xi)
+       =\frac{\delta}{n}\mathcal B(\bar G)+O(e^{-c n}).
+\end{equation}
+Weak convergence and positive contour distances give $\|e\|=o(1)$. Lemma~\ref{lem:stable} and the moment bounds then give $\|e\|=O(n^{-1})$ by absorption. On a slightly larger contour this also gives $\mathcal B(e)=O(n^{-1})$ by the Cauchy formula. Hence
+$\mathcal L(ne)=\delta\mathcal B(R)+O(n^{-1})$.
+
+For clarity, a solution to the limiting equation exists for every parameter pair, including irrational $\alpha$. Take any approximating sequence with $l/n\to\alpha$ and $h_n\to h$ and use the fixed contours above. The variations $ne$ are bounded and their images under the limiting operator converge by operator continuity. The lower bound makes them Cauchy, so their limit solves the first equation. This reasoning gives continuity of the solution, and applying the bound again at the actual parameters gives $ne=r^{(1)}+O(n^{-1})$. On nested contours the solutions are consistent by exterior Cauchy continuation of the finite transforms.
+
+Next pair the same score with $\xi_j(w)$. The derivative of the empirical transform in one particle is $n^{-1}(w-x)^{-2}$. After multiplication by $n^2$ the right side of the score identity is therefore
+\[
+ \frac{\mathbf1_{\{i=j\}}}{\gamma}
+             \int\frac{v_z(x)}{(w-x)^2}\,d\bar\nu_i(x)
+       +O(n^2e^{-c n}).
+\]
+Its difference from the second right side of \eqref{eq:recur} tends uniformly to zero. In the left side the terms containing three centered factors are $O(n^{-1})$ after multiplication by $n^2$, and the terms with one factor $e$ and two centered factors satisfy the same bound. The diagonal correction with coefficient $\delta/n$ also contributes $O(n^{-1})$. The only remaining term is the action of $\mathcal L$ on the scaled covariance in \eqref{eq:Cexp}. The same Cauchy argument, uniform in $w$, gives existence, continuity and \eqref{eq:Cexp}. Finally substitute this and the first expansion into \eqref{eq:meanloop}, and multiply the equation for $e-r^{(1)}/n$ by $n^2$. The limiting right side is the third line of \eqref{eq:recur}. The derivative term uses the first expansion on an inner contour. The lower bound completes the proof of \eqref{eq:Rexp}.
+\end{proof}
+
+\subsection{The free energy and the boundary lattice factor}
+Let $\mathcal A(G,G)$ denote
+\[
+ (G_1\otimes G_2)\left[\frac{x}{y+h x}\right],
+\]
+extended by symmetric polarization to two arguments, and let $\mathcal A[C]$ denote its contraction as above. The three coefficients in \eqref{eq:expB} are
+\begin{equation}\label{eq:acoeff}
+ \begin{aligned}
+ a_0&=\mathcal A(R,R),\qquad a_1=2\mathcal A(R,r^{(1)}),\\
+ a_2&=2\mathcal A(R,r^{(2)})+
+                \mathcal A(r^{(1)},r^{(1)})+\mathcal A[C].
+ \end{aligned}
+\end{equation}
+They are independent of the choice of local contours and auxiliary restrictions: the corresponding transforms on common exterior sets have the same expansion, since the restrictions remove exponentially little mass, and one may use nested contours. In particular $a_0>0$ throughout $\mathcal D$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:separated}]
+The derivative of the log of the restricted integral of \eqref{eq:two} with respect to $h$ equals
+\[
+ \beta n^2\E\mathcal A(\widehat G,\widehat G)
+   =\beta(n^2a_0+n a_1+a_2)+o(1)
+\]
+by Lemma~\ref{lem:corr}. To integrate from zero use a finite cover of the parameter segments by the neighborhoods above. Within each subinterval keep its auxiliary restrictions fixed. At each join the two log integrals differ by $O(e^{-cn})$ since both have that precision relative to the unrestricted log integral. The same holds at the two ends, proving \eqref{eq:Zexpand} locally uniformly. Compactness gives the stated uniformity.
+
+Under the probability law proportional to the individual terms of $U_{n,l}(h)$ evaluated at $h>0$, write $K=J-d_l$. Conditional on \eqref{eq:two}, this is the sum of the independent mixed marks with parameters $h x_i/(y_j+h x_i)$ repeated $\beta$ times. In particular
+\[
+ \E K=\beta h(n^2a_0+n a_1+a_2+o(1))+O(n^2e^{-cn})
+\]
+on any such compact set, since $K\le \beta l(n-l)$. By \eqref{eq:fixedder}, $2h a_0=F_\alpha'(\log h)-\alpha^2$, strictly increasing from zero to $p(\pi\alpha)-\alpha^2$ on the open segment. The value at the right endpoint follows by agreement with the unrestricted optimum there. The intermediate value theorem gives a solution of \eqref{eq:esaddle} below a fixed interior upper bound for all sufficiently large $n$. Every smallest such solution tends to the unique limiting solution when $p>\alpha_0^2$, or to zero when $p=\alpha_0^2$. In the first case its mean differs from $k$ by $O(1)$, so Theorem~\ref{thm:fixed} gives the first expression for $T_n$.
+
+In the remaining case $h=h_n\to0$ and $k\asymp n^2 h$. Work within the auxiliary restrictions from Lemma~\ref{lem:confine} near zero. All Bernoulli parameters are $O(h)$, and if $S$ is their sum then
+\[
+ \E S=k+O(h),\qquad \Var S=O(n^2h^2).
+\]
+The second estimate follows from the chamber Poincaré bound, since each coordinate derivative of $S$ is bounded by $C n h$. For bounded $k$ one has $S-k\to0$ in probability and the sum of squared parameters tends to zero, giving the Poisson mass in the assertion directly by the conditional generating function. If $k\to\infty$, then $(S-k)/\sqrt k\to0$ in probability and the conditional variance divided by $k$ tends to one. On $S\ge k/2$ the conditional probability of the target integer is uniformly $O(k^{-1/2})$ by the Bernoulli Fourier bound. On typical configurations it is asymptotic to $(2\pi k)^{-1/2}$ by the centered Fourier argument, now with third-order remainder $O(S|z|^3)$, obtained by Taylor expansion of each log characteristic function. The probability of $S<k/2$ is $O(h/k)=o(k^{-1/2})$ by Chebyshev's inequality. After integration and removal of the exponentially small restriction error, Stirling's formula gives $\PP(K=k)\sim e^{-k}k^k/k!$. Combining both cases with the identity
+$\Phi_{d_l+k,l}=h^{-k}U_{n,l}(h)\PP(K=k)$ proves \eqref{eq:edgeall}.
+\end{proof}
+
+
+\subsection{The first correction to the factorial law}
+The boundary asymptotic simplifies when $k=o(n^{4/3})$. In this range the following formula needs data only at the two independent one-sided ensembles, without a saddle point search. Use the actual $\alpha=l/n$ and abbreviate
+\[
+ A=a_0(\alpha,0),\qquad B=a_1(\alpha,0),\qquad C=\partial_h a_0(\alpha,0).
+\]
+\begin{corollary}\label{cor:factorial}
+Uniformly for $\alpha$ in compact subintervals of $(0,1)$ and $k=o(n^{4/3})$,
+\[
+ \frac{\Phi_{d_l+k,l}}{\Phi_{d_l,l}}
+ =(1+o(1))\frac{(\beta n^2 A)^k}{k!}
+ \exp\left(\frac{B k}{A n}+\frac{C k^2}{2\beta A^2 n^2}\right).
+\]
+In particular the exponential correction can be omitted if $k=o(n)$.
+\end{corollary}
+\begin{proof}
+Locally in $h$ at zero, $R(h)$ is Lipschitz in the contour norm. Subtract the two identities $\mathcal P_h(R(h))=\mathcal P_0(R(0))=0$ and use Lemma~\ref{lem:stable}. The change of the analytic kernel costs $O(h)$, and the quadratic remainder is absorbed by continuity. The same argument for the difference quotient shows that
+\[
+ R(h)=R(0)+h\dot R(0)+O(h^2),\qquad
+ \mathcal L_0\dot R(0)=-(\partial_h\mathcal P_h)(R(0))\big|_{h=0}.
+\]
+Indeed the right side of the equation for the difference quotient has an $O(h)$ error in the uniform norm, so the lower bound gives a Cauchy family with the stated error. The equation for $r^{(1)}$ then shows it is Lipschitz as well, using nested contours. Hence $a_0=A+C h+O(h^2)$ and $a_1=B+O(h)$, locally uniformly in $\alpha$.
+
+For $k>0$ use $h=k/(\beta n^2 A)$. The mark mean differs from $k$ by $O(k^2/n^2+k/n)=o(\sqrt k)$, which also tends to zero for bounded $k$. The proof of the second case of \eqref{eq:edgeall} thus gives the same Poisson factor. Expansion of $B_n$ gives
+\[
+ B_n(\alpha,h)=k+\frac{B k}{A n}+\frac{C k^2}{2\beta A^2n^2}
+           +O(k^3/n^4+k^2/n^3+k/n^2).
+\]
+The error is $o(1)$ in the stated range. Cancelling the Poisson exponential gives the result.
+\end{proof}
+
+Here are scalar prescriptions for all three constants. At $h=0$ put $X=\nu_1[x]$ and $Y=\nu_2[y^{-1}]$. Then $A=XY$. For the two scaled half-line ensembles of Section~\ref{sec:wall} at $t=1$, use
+\[
+ (\lambda_1,\eta_1)=(\alpha,1),\qquad
+ (\lambda_2,\eta_2)=\left(1+\alpha,\frac{1-\alpha}{1+\alpha}\right),
+ \qquad
+ b_i=\sqrt{\lambda_i}\,\eta_i\delta\,h_i/A_i ,
+\]
+where $h_i$ and $A_i$ are the moment $h(y)$ and the parameter $A$ of \eqref{eq:coeff} for that ensemble. Then $B=b_1Y+Xb_2/(2\alpha)$. In fact $b_i$ is precisely the coefficient of $1/n$ in the corresponding expected first moment by the proof of Theorem~\ref{thm:wall}. For the second ensemble integration by parts with the constant field gives
+$\E\widehat\nu_2[y]=2\alpha\,\E\widehat\nu_2[y^{-1}]$.
+This also holds up to an exponentially small error in the restricted model by the face estimates, and the two ensembles are independent at zero.
+
+Let $c_i$ be the midpoint of $I_i$ at $h=0$ and set $v_i(x)=x/(x+c_i)$. Then
+\begin{equation}\label{eq:scalarC}
+ C=2Y^2\nu_1[v_1]
+     +\frac{X^2}{\alpha}\nu_2[(1-v_2)y^{-2}]
+     -\nu_1[x^2]\nu_2[y^{-2}].
+\end{equation}
+To see this, set $q_1=0$, $q_2=2\alpha$. The equilibrium variations use the operators
+$T_i v=(x-q_i/x)v-2\nu_i[D_v(x,\cdot)]$.
+We have $T_i v_i=x-c_i$ since
+$2c_i\nu_i[(x+c_i)^{-1}]=c_i^2-q_i$ by the one-sided Cauchy transform at $-c_i$. Also $T_2(1)=y-2\alpha/y$. Differentiate the displacement identities at zero. The two right sides are respectively $2Y\nu_1[v]$ and $-2X\nu_2[v/y^2]$, because the other measure has fixed mass. With $v_1$ and $(v_2-1)/(2\alpha)$ as tests this gives the derivatives of the two moments $X$ and $Y$. Differentiating the mixed kernel as well gives \eqref{eq:scalarC}.
+
+\subsection{A factorial law with a vanishing rank fraction}
+For the shorter range near a boundary there is also a formula uniform in sparse ranks, proved directly by moment inequalities. Put $N=n-l\ge1$ and
+\begin{equation}\label{eq:lambda}
+ \Lambda_{l,N}=\frac{(\E_{l,0}\sum_i x_i)(\E_{N,\beta l}\sum_j y_j)}l
+\end{equation}
+in the original Gaussian coordinates of Section~\ref{sec:fixedm}.
+
+\begin{theorem}\label{thm:sparseedge}
+For $l\to\infty$, $N\ge1$ arbitrary, and $0\le k=o(\sqrt{l\min(l,N)})$,
+\[
+ \Phi_{d_l+k,l}=(1+o(1))\,\Phi_{d_l,l}\frac{\Lambda_{l,N}^k}{k!}.
+\]
+Both mean traces in \eqref{eq:lambda} can be replaced by their explicit leading terms in \eqref{eq:trstrong}. Reflection gives the corresponding assertion near the upper boundary.
+\end{theorem}
+\begin{proof}
+Draw $x,y$ from the two independent one-sided laws in \eqref{eq:lambda}. Denote
+\[
+ P=\sum_i x_i,\quad Q=\sum_j y_j^{-1},\quad
+ T=\sum_j y_j,\quad S_a=\sum_j y_j^{-a},\quad b=\beta l.
+\]
+The coefficient ratio equals the expectation of the elementary symmetric polynomial of order $k$ of the numbers $x_i/y_j$, each repeated $\beta$ times. Their sum is $\beta P Q$, with $\E T=b\,\E Q$ by integration by parts. Thus $\beta\E P\,\E Q=\Lambda_{l,N}$, and it suffices to consider $k\ge2$.
+
+The one-sided $x$ law is strongly log-concave in the ordered chamber, also after a linear tilt by $P$. The variance of $P$ under every such tilt is at most $l$. Since $\E P\asymp l^{3/2}$ by \eqref{eq:trstrong}, integrating the variance bound and using $\log z\le z-1$ gives
+\[
+ 1\le \frac{\E P^k}{(\E P)^k}
+ \le \exp\left(\frac{l k^2}{2(\E P)^2}\right)=1+o(1).
+\]
+Also $\E T\asymp N\sqrt{N+l}$ by the same trace formula, uniformly in this range.
+
+For $2\le j\le k$ all inverse moments below exist and the boundary terms vanish since $k=o(l)$. Integration by parts with the common multiplier $Q^{j-1}$ gives
+\[
+ b\,\E Q^j=\E(TQ^{j-1})+(j-1)\E(S_2 Q^{j-2})
+        \le \E T\,\E Q^{j-1}+(j-1)\E(S_2 Q^{j-2}),
+\]
+using positive association. With multiplier $y_i^{-1}Q^{j-2}$ in coordinate $i$ and summation over $i$ one obtains
+\[
+ (b-1+\gamma)\E(S_2 Q^{j-2})
+   =N\E Q^{j-2}+\gamma \E Q^j+(j-2)\E(S_3 Q^{j-3}),
+\]
+with the final term omitted for $j=2$. Use $S_3\le Q S_2$, log convexity of moments and the bound on $\E T$ to conclude
+\[
+ \frac{\E(S_2 Q^{j-2})}{\E Q^j}
+ \le C\frac{1+N/(\E Q)^2}{l}
+ \le \frac{C'}{\min(l,N)}.
+\]
+The preceding recurrence thus gives $1\le \E Q^k/(\E Q)^k\le\exp(C k^2/(l\min(l,N)))=1+o(1)$.
+
+Finally $k!$ times the elementary symmetric polynomial is the sum over ordered selections without repetition. The excess of $(\beta P Q)^k$ from allowing repeats is at most
+\[
+ \binom k2(\beta P Q)^{k-2}\,\beta |x|^2 S_2 .
+\]
+Radial integration gives $\E(|x|^2P^{k-2})=(d_l+k-2)\E P^{k-2}$, so its ratio to $\E P^k$ is $O(1/l)$. The relative loss is therefore $O(k^2/(l\min(l,N)))=o(1)$. This proves the formula. The relative errors in replacing the mean traces are $O(1/l)$ and $O(1/(N+l))$ by Theorem~\ref{thm:wall}, still negligible after taking the $k$th power.
+\end{proof}
+
+
+
+\section{A joint local limit in the central window}\label{sec:center}
+Near $m=d/2$ the fluctuations of the rank and the dimension index are on different scales. We prove a joint local theorem by first treating interval counts in a general real log gas. In the next lemma $\beta$ can be any positive real number.
+
+\begin{lemma}\label{lem:count}
+Let $n$ particles on the line have density proportional to
+\[
+  \prod_i w(x_i)\prod_{i<j}|x_j-x_i|^\beta
+\]
+with a nonnegative measurable weight and finite positive normalizing integral. The number of particles in any interval has a log-concave probability mass function.
+\end{lemma}
+\begin{proof}
+Take two independent copies, color their points red and blue, and order the combined points $z_1<\cdots<z_{2n}$. Given the locations, the weight of a coloring with $n$ red points is proportional to the product of the two within-color Vandermondes to power $\beta$. Write $H_i$ for the number of red points among the first $i$ positions. These paths have $H_0=0$, $H_{2n}=n$, and increments zero or one.
+
+To express the color weight, choose $D>\max(z_{2n}-z_1,1)$ and set $L_{ij}=\log(D/(z_j-z_i))$ for $i<j$, with $L_{0,j}=L_{i,2n+1}=0$. For $a<b$ put
+\[
+ c_{ab}=L_{ab}-L_{a-1,b}-L_{a,b+1}+L_{a-1,b+1}.
+\]
+All these numbers are nonnegative. With both neighbors present this follows from $(x+u)(x+v)\ge x(x+u+v)$ for the gap $x=z_b-z_a$ and its two outer adjacent increments $u,v$. At the boundary it follows by monotonicity. Telescoping gives $L_{ij}=\sum_{a\le i<j\le b}c_{ab}$. On a block $[a,b]$ the number of same-color pairs is $(H_b-H_{a-1}-(b-a+1)/2)^2$ plus a constant independent of the coloring. Hence up to a constant its log weight is
+\[
+ -\beta\sum_{a<b}c_{ab}
+ \left(H_b-H_{a-1}-\frac{b-a+1}{2}\right)^2 .
+\]
+For two paths, take their coordinatewise average and round it both down and up to get two paths. Every block increment of the new pair consists of the two nearest balanced integers with the same total as before. Each sum of two squared deviations therefore decreases weakly. The product of the two path weights increases weakly.
+
+To compare the probabilities of $k-1,k,k+1$ points in a given interval we need only merged configurations containing exactly $2k$ points in that interval. They form one block. If two red counts in this block are $k-1$ and $k+1$, the two rounded paths each have red count $k$, since the average block increment is integral. The Klartag--Lehec discrete midpoint Prékopa--Leindler inequality \cite[Theorem~3]{KL}, iterated over coordinates, now shows that the product of the two sums of path weights for counts $k-1,k+1$ is at most the square of the sum for count $k$. Here the functions are zero off the specified classes of paths. Exchanging colors shows that the two sums on the left are equal. Conditional on these merged points, the probability of counts $(k-1,k+1)$ is thus at most that of $(k,k)$. Integrating and using independence gives the claim. The nonzero support is an interval since every split is possible if the weight has positive integral on both sides of the partition.
+\end{proof}
+
+\begin{proposition}\label{prop:TV}
+Let $s$ vary in a fixed compact set and $|j-K_n'(s)|=O(\sqrt d)$. Under $\PP_s$, the law of the number $r$ of positive eigenvalues given $J=j$ and its law without this conditioning have total variation distance tending to zero.
+\end{proposition}
+\begin{proof}
+Pass to a sequence $s_n\to s$. The rank fraction converges in probability to $\alpha=\mu_s((0,\infty))$. For every sequence $l/n\to\alpha$, the conditional variance of $J$ at $r=l$ divided by $d$ tends to $F_\alpha''(s)=F''(s)$ by Theorem~\ref{thm:fixed} and equality of the limiting covariances at the meeting of the intervals. The full variance divided by $d$ has the same limit. The law of total variance and nonnegativity therefore imply
+\[
+ \Var_{s_n}\big(\E_{s_n}[J\mid r]\big)=o(d).
+\]
+Indeed the lower limit of the expected conditional variance divided by $d$ is at least $F''(s)$. The two local limit theorems then show that
+$\PP_{s_n}(J=j\mid r)/\PP_{s_n}(J=j)$ converges to one in probability as a function of $r$. The ratios are nonnegative with mean one, so the convergence holds in $L^1$ as well. This is the asserted total variation result.
+\end{proof}
+
+\begin{theorem}\label{thm:center}
+Let $\varphi$ be the standard normal density and put
+\[
+ b_n=\sqrt{\frac{\log n}{\beta\pi^2}},\qquad
+ \tau^2=8/\pi^2-1/2 .
+\]
+Uniformly over integers $j,l$,
+\[
+ \tau\sqrt d\, b_n\,\Phi_{j,l}
+ =\varphi\left(\frac{j-d/2}{\tau\sqrt d}\right)
+  \varphi\left(\frac{l-n/2}{b_n}\right)+o(1).
+\]
+In particular when $m=d/2+O(\sqrt d)$ the rank of the optimizer in \eqref{eq:sdp} given $\mathcal O_m$ obeys both the central and the local normal limits with center $n/2$ and scale $b_n$.
+\end{theorem}
+\begin{proof}
+At zero tilt the classical Gaussian index central limit theorem gives $(r-n/2)/b_n\Rightarrow\mathcal N(0,1)$ for the three symmetry classes. This follows, for example, by writing the counting event at zero in terms of the corresponding ordered eigenvalue in the bulk theorem of O'Rourke \cite[Theorem~5 and Remark~8]{OR}. Lemma~\ref{lem:count} and Bender's local theorem for log-concave sequences \cite[Lemma~2]{Bender} give
+\[
+ b_n\PP_0(r=l)=\varphi((l-n/2)/b_n)+o(1)
+\]
+uniformly. The conditional mean $m_l=\E_0[J\mid r=l]$ is increasing in $l$. In fact \eqref{eq:mean} for a single stratum identifies it with the expected squared norm of the positive projection in the original Gaussian coordinates. In the ordered chamber the adjacent ranks $l,l+1$ are obtained by fixing the signs of all except the separating coordinate, then conditioning this coordinate to be negative or positive. The law with the other signs fixed is positively associated by the same lattice argument as in \eqref{eq:ordered}. The projection norm squared is coordinatewise increasing.
+
+By the variance estimate in Proposition~\ref{prop:TV}, $m_r-d/2=o_{\PP}(\sqrt d)$. Monotonicity and the rank central limit theorem upgrade this to $m_l-d/2=o(\sqrt d)$ uniformly for $|l-n/2|\le C b_n$ for each fixed $C$, since the rank laws have a nonvanishing tail on each side of that window. The fixed-rank local limit theorem and $F_{1/2}''(0)=\tau^2$ now give the product formula throughout these windows, uniformly in $j$. For $l/n\in[1/4,3/4]$ the conditional lattice masses are bounded by $C'/\sqrt d$ uniformly by Theorem~\ref{thm:fixed}, so the rank local limit controls the remaining tails there. The other ranks have exponentially small total mass by Lemma~\ref{lem:laplace}. This proves the uniform formula. Division by the central estimate for $v_m$ gives the conditional local statement, and Proposition~\ref{prop:TV} gives the conditional central limit.
+\end{proof}
+
+
+\subsection{Local limits for several particle counts}
+
+The same coloring argument gives a local version of several joint count central limit theorems. This step applies to all $\beta>0$. It is useful even when the selected energy levels move with $n$.
+
+\begin{theorem}\label{thm:many}
+In Lemma~\ref{lem:count} let $M$ be the vector of particle counts to the left of any $q$ given levels and put $P(a)=\PP(M=a)$. Then, with coordinatewise rounding,
+\begin{equation}\label{eq:midpoint}
+ P(a)P(b)\le P(\lfloor(a+b)/2\rfloor)P(\lceil(a+b)/2\rceil).
+\end{equation}
+The same conclusion holds for cumulative arc counts from a common origin on a circle with the chordal Vandermonde and any one-particle weight.
+
+Suppose $q$ is fixed, $B_n\to\infty$, $c_n\in\R^q$, and $(M-c_n)/B_n$ converges in law to a nondegenerate normal distribution of density $g$. Then
+\begin{equation}\label{eq:many}
+ \sup_{a\in\mathbb Z^q}
+ \left| B_n^q P(a)-g\left((a-c_n)/B_n\right)\right|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a pair of independent samples, restrict to merged configurations with cumulative counts $a+b$. Each constraint on the red counts fixes one height of the coloring path. Taking two paths subject respectively to $a,b$ and rounding their average down and up gives exactly the constraints on the right of \eqref{eq:midpoint}. For each complementary pair of constraints the sums of weights agree by color exchange. The discrete midpoint inequality as in Lemma~\ref{lem:count} thus gives the comparison conditional on the merged points. Integration proves \eqref{eq:midpoint}. Stereographic projection from the common origin reduces the circular case to the line since a chord has length
+$2|x-y|/\sqrt{(1+x^2)(1+y^2)}$.
+
+We give the local argument to handle the joint lattice without a smoothness hypothesis. On the scaled lattice $x=(a-c_n)/B_n$ write $f_n(x)=B_n^qP(a)$. At a lattice point in the convex hull of finitely many lattice points, $f_n$ is at least the minimum of its values on those points. Indeed express the point as a rational convex combination, hence an average of a finite list with repetitions. Replace two list entries by their two rounded midpoints whenever some integer coordinates differ by at least two. The product does not decrease, and the sum of squared integer norms decreases strictly. At termination all entries coincide since the average has integral coordinates in the original lattice.
+
+Consequently $f_n$ is bounded below away from zero on every fixed compact set for large $n$. Choose small balls about the vertices of a simplex containing that set in its interior so that any choice of one point from each ball still encloses it. Each ball has positive limiting probability and contains $O(B_n^q)$ sites, so we may choose a site with a uniform positive lower bound in each.
+
+For an arbitrary $x$, pair it with every site $y$ of the unit ball. At least one rounded midpoint has value at least $\sqrt{c f_n(x)}$ for a constant $c>0$. Each resulting site comes from at most $3^q$ choices of $y$. Thus the probability of the ball of radius two about $x/2$ is at least $c'\sqrt{f_n(x)}$ for large $n$. This gives both a uniform upper bound and uniform decay at infinity by tightness. On bounded boxes the logarithms are now uniformly bounded. On any smaller interior box their adjacent differences are $O(B_n^{-1})$ by concavity along coordinate lines. Multilinear interpolation of the logarithms therefore gives compactness on compact sets. Exponentiation and Riemann sums identify every subsequential limit with $g$ by weak convergence. Uniform decay gives \eqref{eq:many}.
+\end{proof}
+
+For example, take $B_n=\sqrt{\log n/(\beta\pi^2)}$.
+In the one-interval ensembles under the hypotheses of Bourgade, Mody and Pain \cite[Theorem~1.8]{BMP}, take $c_n$ to be $n$ times the vector of equilibrium masses to the left of the levels. The imaginary part of their centered logarithm is $-\pi(M-c_n)$ coordinatewise. Thus \eqref{eq:many} holds with their matrix $b$ whenever it is positive definite, including the identity matrix at distinct fixed bulk levels. For a Gaussian orthogonal ensemble at level zero this gives the local prediction \cite[Eq.~(3.3)]{FKS} tested numerically by Forrester, Kumar and Shen.
+
+For the circular ensemble with constant weight take distinct fixed arc endpoints different from the common origin. By Killip \cite[Theorem~1.2]{Killip} the centering is $n$ times the vector of arc fractions and the covariance is $I_q+\mathbf1\mathbf1^{\mathsf T}$. For a single moving arc of length $0<\theta_n\le\pi$ with $n\theta_n\to\infty$, Feng, Tian and Wei \cite[Corollary~1.1]{FTW} give the normal limit with center $n\theta_n/(2\pi)$ and scale $\sqrt{2\log(2+n\theta_n)/(\beta\pi^2)}$. With this scale \eqref{eq:many} gives the local standard normal limit.
+
+
+\section*{Acknowledgment}
+I asked that earlier work be revisited when a stronger result was within reach, that related problems be studied together, and that proposed advances be checked against original sources and their accompanying research notes. The present problem arose from the generating functions of self-dual cones in my work on constant width. The comparison with the two curves in \cite{Amel} came from a separate review of the probabilistic results.
+
+Astra, an AI assistant from OpenAI, selected the semidefinite problem, derived the equilibrium law and the fluctuation and boundary formulas, proved the joint count inequality, reviewed the proofs in separate passes, checked the literature and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Amel}
+D. Amelunxen,
+\href{https://damelunx.github.io/symconivol/articles/curv_meas.html}{Study on curvature measures of symmetric cones},
+\texttt{symconivol} vignette, 27 March 2018.
+\href{https://github.com/damelunx/symconivol/blob/1b6aa053ac87bae72be92113d57889aa7245c735/vignettes/curv_meas.Rmd\#L1289-L1311}{Source, lines 1289--1311}.
+
+\bibitem{AB}
+D. Amelunxen and P. Bürgisser,
+Intrinsic volumes of symmetric cones and applications in convex programming,
+\href{https://doi.org/10.1007/s10107-013-0740-2}{\emph{Math. Program.} 149 (2015), 105--130}.
+Preprint under the title \emph{Intrinsic volumes of symmetric cones}, \arxiv{1205.1863v1}.
+
+\bibitem{BLS}
+F. Bekerman, T. Leblé and S. Serfaty,
+CLT for fluctuations of $\beta$-ensembles with general potential,
+\arxiv{1706.09663}.
+
+\bibitem{BG}
+G. Borot and A. Guionnet,
+Asymptotic expansion of $\beta$ matrix models in the multi-cut regime,
+\arxiv{1303.1045v8}.
+
+
+\bibitem{BEMN}
+G. Borot, B. Eynard, S. N. Majumdar and C. Nadal,
+Large deviations of the maximal eigenvalue of random matrices, \arxiv{1009.1945}.
+
+\bibitem{Bou}
+M. Bouali, Density of positive eigenvalues of the generalized Gaussian unitary ensemble, \arxiv{1409.0103}.
+
+\bibitem{DS}
+A. Deaño and N. Simm,
+On the probability of positive-definiteness in the gGUE via semi-classical Laguerre polynomials, \arxiv{1610.08561}.
+
+\bibitem{FW}
+P. J. Forrester and S. O. Warnaar,
+The importance of the Selberg integral, \emph{Bull. Amer. Math. Soc.} 45 (2008), 489--534. \arxiv{0710.3981}.
+
+
+\bibitem{Bender}
+E. A. Bender, Central and local limit theorems applied to asymptotic enumeration,
+\emph{J. Combin. Theory Ser. A} 15 (1973), 91--111.
+
+\bibitem{BGK}
+G. Borot, A. Guionnet and K. K. Kozlowski,
+Large-$N$ asymptotic expansion for mean field models with Coulomb gas interaction, \arxiv{1312.6664}.
+
+\bibitem{KL}
+N. Gozlan, C. Roberto, P.-M. Samson and P. Tetali,
+Transport proofs of some discrete variants of the Prékopa--Leindler inequality, \arxiv{1905.04038}.
+
+\bibitem{OR}
+S. O'Rourke,
+Gaussian fluctuations of eigenvalues in Wigner random matrices, \emph{J. Stat. Phys.} 138 (2010), 1045--1066. \arxiv{0909.2677}.
+
+
+\bibitem{BMP}
+P. Bourgade, K. Mody and M. Pain,
+Optimal local law and central limit theorem for $\beta$-ensembles, \arxiv{2103.06841}.
+
+\bibitem{FKS}
+P. J. Forrester, S. Kumar and B.-J. Shen, Computing marginal eigenvalue distributions for the Gaussian and Laguerre orthogonal ensembles, \arxiv{2411.15635}.
+
+\bibitem{FTW}
+R. Feng, G. Tian and D. Wei, The Berry--Esseen theorem for circular $\beta$-ensemble, \arxiv{1905.09448}.
+
+\bibitem{Killip}
+R. Killip, Gaussian fluctuations for $\beta$ ensembles, \emph{Int. Math. Res. Not.} 2008 (2008), rnn007.
+
+\bibitem{BL}
+H. J. Brascamp and E. H. Lieb,
+On extensions of the Brunn--Minkowski and Prékopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation,
+\emph{J. Funct. Anal.} 22 (1976), 366--389.
+
+\bibitem{FKG}
+C. M. Fortuin, P. W. Kasteleyn and J. Ginibre,
+Correlation inequalities on some partially ordered sets,
+\emph{Comm. Math. Phys.} 22 (1971), 89--103.
+
+\bibitem{GNP}
+L. Goldstein, I. Nourdin and G. Peccati,
+Gaussian phase transitions and conic intrinsic volumes: Steining the Steiner formula,
+\emph{Ann. Appl. Probab.} 27 (2017), 1--47.
+\arxiv{1411.6265}.
+
+\bibitem{Kab}
+Z. Kabluchko,
+Central limit theorems for conic intrinsic volumes and Wiener chaos analysis of convex cones,
+\arxiv{2611.39126v1} (2026).
+
+\bibitem{LLW}
+G. Lambert, M. Ledoux and C. Webb,
+Quantitative normal approximation of linear statistics of $\beta$-ensembles,
+\arxiv{1706.10251}.
+
+\bibitem{MNSV}
+S. N. Majumdar, C. Nadal, A. Scardicchio and P. Vivo,
+How many eigenvalues of a Gaussian random matrix are positive?
+\arxiv{1012.1107}.
+
+\bibitem{MT}
+M. B. McCoy and J. A. Tropp,
+From Steiner formulas for cones to concentration of intrinsic volumes,
+\href{https://doi.org/10.1007/s00454-014-9595-4}{\emph{Discrete Comput. Geom.} 51 (2014), 926--963}.
+\arxiv{1308.5265}.
+
+\bibitem{N122}
+P. Ivanisvili (curator),
+\href{https://github.com/paatai/nazarov-problems/blob/8abd88bf7e698958e2afd8e67dc9e24935ae2c0b/targets/constant-width-minimal/SKETCH.md\#L93}{N122, bodies of constant width of small volume, working notes},
+Nazarov Problems (22 December 2026).
+
+\bibitem{Schneider}
+R. Schneider, Conic support measures, \arxiv{1807.03614v1}.
+
+\end{thebibliography}
+\end{document}
+
